@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAVEN｜風險處置管理</title>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/kit.css">
+<script src="https://kit.fontawesome.com/ad292225f2.js" crossorigin="anonymous"></script>
+<style>.sel-title{font:var(--weight-semibold) var(--text-caption);margin:0 0 var(--space-xs)}.kpi-row{margin-bottom:var(--space-m)}.msg-toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:var(--space-m);background:var(--success-100);color:var(--success-500);border-radius:var(--radius-card);padding:12px 16px;box-shadow:var(--shadow-normal);font:var(--weight-regular) var(--text-caption)}.msg-toast[hidden]{display:none}.msg-toast .btn-link{font-weight:var(--weight-semibold)}.warn-line{background:var(--warning-100);color:var(--warning-700);border-radius:var(--radius-card);padding:8px 12px;font:var(--weight-regular) var(--text-caption)}.group-meta{color:var(--text-disable);font:var(--weight-regular) var(--text-caption2);margin-left:var(--space-xs)}.empty-row td{text-align:center;color:var(--text-disable);padding:24px}</style>
+</head>
+<body data-page="risk">
+<main class="content" hidden>
+  <div class="sheet">
+    <div class="page-head">
+      <div class="page-head-row">
+        <h1>風險處置管理</h1>
+        <div class="page-head-actions">
+          <button class="btn btn-primary" id="goBtn" disabled>設定接受條件</button>
+        </div>
+      </div>
+      <p class="page-desc">接受風險僅套用已選定的「當下已知」弱點紀錄，未來新增的弱點不會自動接受</p>
+    </div>
+    <p class="sel-title">已選處置範圍</p>
+    <div class="kpi-row">
+      <div class="kpi"><span class="kpi-label">裝置</span><div class="kpi-line"><span class="kpi-num" id="kDev">0</span><span class="kpi-unit">台</span></div></div>
+      <div class="kpi"><span class="kpi-label">軟體</span><div class="kpi-line"><span class="kpi-num" id="kSw">0</span><span class="kpi-unit">項</span></div></div>
+      <div class="kpi"><span class="kpi-label">弱點</span><div class="kpi-line"><span class="kpi-num" id="kRec">0</span><span class="kpi-unit">筆</span></div></div>
+    </div>
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <div class="view-toggle tone-toggle" id="sevToggle">
+          <button class="btn btn-sm btn-primary" data-tone="critical" data-sev="critical">嚴重</button>
+          <button class="btn btn-sm btn-primary" data-tone="danger" data-sev="high">高</button>
+          <button class="btn btn-sm btn-primary" data-tone="warning" data-sev="medium">中</button>
+          <button class="btn btn-sm btn-primary" data-tone="success" data-sev="low">低</button>
+        </div>
+        <span class="toolbar-sep"></span>
+        <span class="count-note" id="countNote"></span>
+        <button class="btn btn-link" id="clearBtn" hidden>清除選取</button>
+      </div>
+      <div class="toolbar-actions">
+        <div class="view-toggle" id="groupToggle">
+          <button class="btn btn-sm btn-primary" data-group="device">依裝置</button>
+          <button class="btn btn-sm btn-secondary" data-group="software">依軟體</button>
+          <button class="btn btn-sm btn-secondary" data-group="cve">依弱點</button>
+        </div>
+        <button class="btn btn-secondary btn-icon btn-sm" title="編輯顯示欄位"><i class="fa-solid fa-sliders"></i></button>
+        <button class="btn btn-secondary btn-icon btn-sm" title="進階篩選"><i class="fa-solid fa-filter"></i></button>
+      </div>
+    </div>
+    <div class="table cols-fixed">
+      <table>
+        <colgroup><col style="width:72px"><col style="width:32%"><col style="width:160px"><col></colgroup>
+        <thead><tr>
+          <th class="cb-cell"><input type="checkbox" id="allCb"></th>
+          <th id="hName">裝置</th><th>符合弱點筆數</th><th id="hMeta">類型</th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+<div class="overlay" id="modal">
+  <div class="modal">
+    <div class="modal-header">接受風險設定</div>
+    <div class="modal-body">
+      <div class="field">
+        <label>接受原因 <span class="req">*</span></label>
+        <select class="input"><option>使用經評估的穩定版本</option><option>已有補償控制</option><option>系統即將汰換</option></select>
+      </div>
+      <div class="field">
+        <label>有效期限</label>
+        <select class="input"><option>30 天</option><option selected>90 天（建議）</option><option>180 天</option></select>
+      </div>
+      <div class="field">
+        <label>說明</label>
+        <textarea class="input" placeholder="版本分支、原廠公告、維運限制、預定再評估時間等"></textarea>
+      </div>
+      <div class="warn-line" id="warnLine"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" id="cancelBtn">取消</button>
+      <button class="btn btn-primary" id="submitBtn"></button>
+    </div>
+  </div>
+</div>
+<div class="msg-toast" id="toast" hidden>
+  <span><i class="fa-solid fa-circle-check"></i> <span id="toastText"></span></span>
+  <button class="btn btn-link" id="toastLink">查看紀錄</button>
+</div>
+<script src="../assets/shell.js"></script>
+<script>const DEVICES=[{id:"MON-0001",type:"託管監控"},{id:"PRD-0002",type:"正式環境"},{id:"RD-0003",type:"資料庫"},{id:"DEV-0004",type:"研發測試"},{id:"WEB-0005",type:"對外網站"}];const SOFTWARE=["OpenSSL","Apache HTTP Server","Linux Kernel","Nginx","PHP","Spring Boot"];const CVES=[{id:"CVE-2026-30023",sev:"critical",score:9.8},{id:"CVE-2026-30049",sev:"high",score:8.1},{id:"CVE-2026-30072",sev:"high",score:7.5},{id:"CVE-2026-30095",sev:"medium",score:5.9},{id:"CVE-2026-30118",sev:"medium",score:5.3},{id:"CVE-2026-30141",sev:"low",score:3.1}];const SEV={critical:["嚴重","tag-critical"],high:["高","tag-danger"],medium:["中","tag-warning"],low:["低","tag-success"]};const records=[];DEVICES.forEach((d,di)=>SOFTWARE.forEach((s,si)=>{if((di+si)%3===0)return;const c=CVES[(di*2+si)%CVES.length];records.push({id:d.id+"|"+s,device:d.id,software:s,cve:c.id,sev:c.sev,score:c.score})}));const selected=new Set;const accepted=new Set;let group="device";const sevOn=new Set(["critical","high","medium","low"]);const open=new Set;const GROUP={device:{key:"device",head:"裝置",meta:"類型",metaOf:k=>DEVICES.find(d=>d.id===k).type,cols:["弱點名稱","軟體","風險"],row:r=>[r.cve,r.software]},software:{key:"software",head:"軟體",meta:"涉及裝置",metaOf:(k,rs)=>new Set(rs.map(r=>r.device)).size+" 台",cols:["弱點名稱","裝置","風險"],row:r=>[r.cve,r.device]},cve:{key:"cve",head:"弱點名稱",meta:"涉及裝置／軟體",metaOf:(k,rs)=>new Set(rs.map(r=>r.device)).size+" 台／"+new Set(rs.map(r=>r.software)).size+" 項",cols:["裝置","軟體","風險"],row:r=>[r.device,r.software]}};const $=s=>document.querySelector(s);const visible=()=>records.filter(r=>!accepted.has(r.id)&&sevOn.has(r.sev));function render(){const g=GROUP[group],vis=visible();$("#hName").textContent=g.head;$("#hMeta").textContent=g.meta;const groups=new Map;vis.forEach(r=>{const k=r[g.key];if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r)});let html="";if(!groups.size)html='<tr class="empty-row"><td colspan="4">沒有符合條件的弱點</td></tr>';groups.forEach((rs,k)=>{const n=rs.filter(r=>selected.has(r.id)).length;const isOpen=open.has(group+k);html+=`<tr data-group="${k}">
+      <td class="cb-cell"><button class="expander${isOpen?" open":""}" data-exp="${k}"><i class="fa-solid fa-angle-right"></i></button><input type="checkbox" data-gcb="${k}" ${n===rs.length?"checked":""} data-ind="${n>0&&n<rs.length}"></td>
+      <td>${k}${n?`<span class="group-meta">已選 ${n}／${rs.length}</span>`:""}</td><td>${rs.length}</td><td>${g.metaOf(k,rs)}</td></tr>`;if(isOpen){html+=`<tr class="subrow"><td colspan="4"><div class="subtable"><table>
+        <thead><tr><th class="cb-cell"></th>${g.cols.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>
+        ${rs.map(r=>{const[a,b]=g.row(r);return`<tr><td class="cb-cell"><input type="checkbox" data-rcb="${r.id}" ${selected.has(r.id)?"checked":""}></td>
+          <td>${a}</td><td>${b}</td><td><span class="tag tag-m ${SEV[r.sev][1]}">${SEV[r.sev][0]} ${r.score}</span></td></tr>`}).join("")}
+        </tbody></table></div></td></tr>`}});$("#tbody").innerHTML=html;document.querySelectorAll('[data-ind="true"]').forEach(cb=>cb.indeterminate=true);const visSel=vis.filter(r=>selected.has(r.id)).length;$("#allCb").checked=vis.length>0&&visSel===vis.length;$("#allCb").indeterminate=visSel>0&&visSel<vis.length;const sel=records.filter(r=>selected.has(r.id));$("#kDev").textContent=new Set(sel.map(r=>r.device)).size;$("#kSw").textContent=new Set(sel.map(r=>r.software)).size;$("#kRec").textContent=sel.length;$("#countNote").textContent=`共 ${vis.length} 筆弱點`+(sel.length?` · 已選取 ${sel.length} 筆`:"");$("#clearBtn").hidden=!sel.length;$("#goBtn").disabled=!sel.length}document.addEventListener("click",e=>{const exp=e.target.closest("[data-exp]");if(exp){const k=group+exp.dataset.exp;open.has(k)?open.delete(k):open.add(k);render();return}const gb=e.target.closest("#groupToggle .btn");if(gb){group=gb.dataset.group;document.querySelectorAll("#groupToggle .btn").forEach(b=>{b.classList.toggle("btn-primary",b===gb);b.classList.toggle("btn-secondary",b!==gb)});render();return}const sb=e.target.closest("#sevToggle .btn");if(sb){const s=sb.dataset.sev;sevOn.has(s)?sevOn.delete(s):sevOn.add(s);sb.classList.toggle("btn-primary",sevOn.has(s));sb.classList.toggle("btn-secondary",!sevOn.has(s));render();return}});document.addEventListener("change",e=>{const t=e.target;if(t.dataset.rcb){t.checked?selected.add(t.dataset.rcb):selected.delete(t.dataset.rcb)}else if(t.dataset.gcb){const k=GROUP[group].key;visible().filter(r=>r[k]===t.dataset.gcb).forEach(r=>t.checked?selected.add(r.id):selected.delete(r.id))}else if(t.id==="allCb"){visible().forEach(r=>t.checked?selected.add(r.id):selected.delete(r.id))}else return;render()});$("#clearBtn").onclick=()=>{selected.clear();render()};$("#goBtn").onclick=()=>{const sel=records.filter(r=>selected.has(r.id));const d=new Set(sel.map(r=>r.device)).size,s=new Set(sel.map(r=>r.software)).size;$("#warnLine").innerHTML=`<i class="fa-solid fa-triangle-exclamation"></i> 將接受 ${sel.length} 筆弱點（${d} 台裝置、${s} 項軟體），立即生效且不需簽核，可在處置紀錄撤銷`;$("#submitBtn").textContent=`接受風險（${sel.length} 筆）`;$("#modal").classList.add("open")};$("#cancelBtn").onclick=()=>$("#modal").classList.remove("open");let toastTimer;$("#submitBtn").onclick=()=>{const n=selected.size;selected.forEach(id=>accepted.add(id));selected.clear();$("#modal").classList.remove("open");render();$("#toastText").textContent=`已接受 ${n} 筆弱點風險`;$("#toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("#toast").hidden=true,5e3)};$("#toastLink").onclick=()=>alert("示範版未開放");const themeBtn=$("#themeToggle");if(themeBtn)themeBtn.onclick=()=>{const r=document.documentElement;r.setAttribute("data-theme",r.getAttribute("data-theme")==="dark"?"light":"dark")};render();</script>
+</body>
+</html>
