@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VulnEye｜知識庫</title>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/kit.css">
+<script src="https://kit.fontawesome.com/ad292225f2.js" crossorigin="anonymous"></script>
+<style>.page-head h1{font:var(--weight-semibold) var(--text-subheading)}</style>
+</head>
+<body data-page="kb">
+<main class="content" hidden>
+  <div class="sheet">
+    <div class="page-head">
+      <div class="page-head-row">
+        <h1>知識庫</h1>
+      </div>
+      <p class="page-desc">維護每個弱點的說明、影響與修補建議，校對時可直接載入使用</p>
+    </div>
+    <div class="page-tabs">
+      <button class="page-tab active" data-panel="items">風險項目</button>
+      <button class="page-tab" data-panel="taxonomy">分類系統</button>
+    </div>
+    <section class="tab-panel" data-panel-id="items">
+      <div class="dash-grid kb-stats" style="margin-top:0; margin-bottom:var(--space-m)">
+        <div class="chart-card span-3">
+          <div class="chart-head">
+            <h3>審閱狀態</h3>
+            <div class="tools">
+              <i class="fa-solid fa-table-cells" title="切換表格檢視"></i>
+              <i class="fa-solid fa-chart-pie" title="切換圖表檢視"></i>
+              <i class="fa-solid fa-up-right-and-down-left-from-center" title="展開"></i>
+              <i class="fa-solid fa-ellipsis-vertical" title="更多"></i>
+            </div>
+          </div>
+          <div class="chart-donut-wrap is-corner">
+            <div class="chart-donut" style="width:150px;height:150px;background:conic-gradient(var(--success-500) 0 91.6%, var(--gray-300) 91.6% 100%)"></div>
+            <div class="chart-legend">
+              <span class="lg"><span class="dot" style="background:var(--success-500)"></span>已確認 <span class="val">412</span></span>
+              <span class="lg"><span class="dot" style="background:var(--gray-300)"></span>待確認 <span class="val">38</span></span>
+            </div>
+            <div class="chart-rate">確認率 92%</div>
+          </div>
+        </div>
+        <div class="chart-card span-3">
+          <div class="chart-head">
+            <h3>工具佔比</h3>
+            <div class="tools">
+              <i class="fa-solid fa-table-cells" title="切換表格檢視"></i>
+              <i class="fa-solid fa-chart-pie" title="切換圖表檢視"></i>
+              <i class="fa-solid fa-up-right-and-down-left-from-center" title="展開"></i>
+              <i class="fa-solid fa-ellipsis-vertical" title="更多"></i>
+            </div>
+          </div>
+          <div class="chart-donut-wrap is-corner">
+            <div class="chart-donut" style="width:150px;height:150px;background:conic-gradient(var(--chart-1) 0 36%, var(--chart-2) 36% 100%)"></div>
+            <div class="chart-legend">
+              <span class="lg"><span class="dot" style="background:var(--chart-1)"></span>Acunetix <span class="val">36%</span></span>
+              <span class="lg"><span class="dot" style="background:var(--chart-2)"></span>Nessus <span class="val">64%</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <div class="input input-sm toolbar-search is-compact" title="弱點名稱、原始識別碼、說明或修補建議">
+            <input type="text" value="XSS" placeholder="關鍵字" aria-label="關鍵字">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </div>
+          <div class="view-toggle tone-toggle multi-select" data-field="風險等級" role="group" aria-label="風險等級">
+            <button type="button" class="btn btn-sm btn-secondary" data-view="risk-critical" data-tone="critical">緊急</button>
+            <button type="button" class="btn btn-sm btn-secondary" data-view="risk-danger" data-tone="danger">高</button>
+            <button type="button" class="btn btn-sm btn-secondary" data-view="risk-warning" data-tone="warning">中</button>
+            <button type="button" class="btn btn-sm btn-secondary" data-view="risk-success" data-tone="success">低</button>
+            <button type="button" class="btn btn-sm btn-secondary" data-view="risk-info" data-tone="info">資訊</button>
+          </div>
+          <div class="view-toggle tone-toggle multi-select" data-field="掃描工具" role="group" aria-label="掃描工具">
+            <button type="button" class="btn btn-sm btn-secondary" data-view="tool-acunetix" data-tone="neutral">Acunetix</button>
+            <button type="button" class="btn btn-sm btn-secondary" data-view="tool-hcl" data-tone="neutral">HCL AppScan</button>
+            <button type="button" class="btn btn-sm btn-secondary" data-view="tool-nessus" data-tone="neutral">Nessus</button>
+          </div>
+          <div class="view-toggle tone-toggle deselectable" data-field="審閱狀態" role="group" aria-label="審閱狀態">
+            <button type="button" class="btn btn-sm btn-secondary" data-view="review-confirmed" data-tone="neutral">已確認</button>
+            <button type="button" class="btn btn-sm btn-secondary" data-view="review-pending" data-tone="neutral">待確認</button>
+          </div>
+          <span class="toolbar-sep"></span>
+          <div class="filter-chips">
+            <span class="chip setting" data-field="每頁顯示">每頁顯示：10 筆 <i class="fa-solid fa-sort"></i>
+              <div class="chip-menu"><div class="current">10 筆</div><div>20 筆</div><div>50 筆</div><div>100 筆</div></div>
+            </span>
+          </div>
+          <span class="count-note">共 450 筆</span>
+        </div>
+        <div class="toolbar-actions">
+          <span class="tip" data-tip="匯出 Excel"><button class="btn btn-secondary btn-sm btn-icon" aria-label="匯出 Excel"><i class="fa-solid fa-download"></i></button></span>
+          <button class="btn btn-secondary btn-sm"><i class="fa-solid fa-upload"></i>匯入 xlsx</button>
+          <a class="btn btn-primary btn-sm" href="kb-editor.html"><i class="fa-solid fa-plus"></i>新增項目</a>
+        </div>
+      </div>
+      <div class="table cols-fixed">
+        <table>
+          <colgroup><col style="width:104px"><col style="width:240px"><col><col style="width:92px"><col style="width:104px"><col style="width:104px"><col style="width:96px"></colgroup>
+          <thead>
+            <tr>
+              <th>掃描工具 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i>
+                <div class="col-menu"><div class="hint">欄位篩選</div>
+                  <label><input type="checkbox"><span>Acunetix</span></label>
+                  <label><input type="checkbox"><span>HCL AppScan</span></label>
+                  <label><input type="checkbox"><span>Nessus</span></label>
+                </div>
+              </th>
+              <th>原始識別碼 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入原始識別碼關鍵字"></div></th>
+              <th>風險名稱 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i>
+                <div class="col-menu"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入風險名稱關鍵字"></div>
+              </th>
+              <th class="num-col">CVSS <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入CVSS關鍵字"></div></th>
+              <th>風險等級 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">欄位篩選</div><label><input type="checkbox"><span>緊急</span></label><label><input type="checkbox"><span>高</span></label><label><input type="checkbox"><span>中</span></label><label><input type="checkbox"><span>低</span></label><label><input type="checkbox"><span>資訊</span></label></div></th>
+              <th>審閱狀態 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">欄位篩選</div><label><input type="checkbox"><span>已確認</span></label><label><input type="checkbox"><span>待確認</span></label></div></th>
+              <th style="text-align:right">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Acunetix</td>
+              <td>Reflected Cross-Site Scri…</td>
+              <td>Reflected Cross-Site Scripting</td>
+              <td class="num-col">—</td><td><span class="tag tag-info">資訊</span></td>
+              <td><span class="tag tag-success">已確認</span></td>
+              <td><div class="row-actions" style="justify-content:flex-end"><a class="row-action detail" href="kb-editor.html">詳細資訊</a></div></td>
+            </tr>
+            <tr>
+              <td>Nessus</td>
+              <td>900102</td>
+              <td>DNS Hostname Disclosure</td>
+              <td class="num-col">—</td><td><span class="tag tag-info">資訊</span></td>
+              <td><span class="tag tag-gray">待確認</span></td>
+              <td><div class="row-actions" style="justify-content:flex-end"><a class="row-action detail" href="kb-editor.html">詳細資訊</a></div></td>
+            </tr>
+            <tr>
+              <td>Nessus</td>
+              <td>900101</td>
+              <td>Outdated Database Engine Version</td>
+              <td class="num-col">10.0</td><td><span class="tag tag-critical">緊急</span></td>
+              <td><span class="tag tag-gray">待確認</span></td>
+              <td><div class="row-actions" style="justify-content:flex-end"><a class="row-action detail" href="kb-editor.html">詳細資訊</a></div></td>
+            </tr>
+            <tr>
+              <td>Acunetix</td>
+              <td>Debug Mode Enabled</td>
+              <td>Debug Mode Enabled</td>
+              <td class="num-col">—</td><td><span class="tag tag-success">低</span></td>
+              <td><span class="tag tag-success">已確認</span></td>
+              <td><div class="row-actions" style="justify-content:flex-end"><a class="row-action detail" href="kb-editor.html">詳細資訊</a></div></td>
+            </tr>
+            <tr>
+              <td>Acunetix</td>
+              <td>Template Injection in Fro…</td>
+              <td>Template Injection in Front-end Framework</td>
+              <td class="num-col">—</td><td><span class="tag tag-danger">高</span></td>
+              <td><span class="tag tag-success">已確認</span></td>
+              <td><div class="row-actions" style="justify-content:flex-end"><a class="row-action detail" href="kb-editor.html">詳細資訊</a></div></td>
+            </tr>
+            <tr>
+              <td>Nessus</td>
+              <td>900103</td>
+              <td>Mail Service Parsing Error</td>
+              <td class="num-col">—</td><td><span class="tag tag-info">資訊</span></td>
+              <td><span class="tag tag-success">已確認</span></td>
+              <td><div class="row-actions" style="justify-content:flex-end"><a class="row-action detail" href="kb-editor.html">詳細資訊</a></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <button class="page current">1</button><button class="page">2</button><button class="page">3</button>
+        <button class="page"><i class="fa-solid fa-angle-right"></i></button>
+        <button class="page"><i class="fa-solid fa-angles-right"></i></button>
+        <span class="jump">跳至 <span class="mini-input">1 <i class="fa-solid fa-angle-down"></i></span> 頁</span>
+      </div>
+    </section>
+    <section class="tab-panel" data-panel-id="taxonomy" hidden>
+      <div class="wip">
+        <i class="fa-solid fa-sitemap"></i>
+        <p>「分類系統」示範版未開放</p>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="scan-shell.js"></script>
+<script src="../assets/kit.js"></script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VulnEye｜掃描作業</title>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/kit.css">
+<script src="https://kit.fontawesome.com/ad292225f2.js" crossorigin="anonymous"></script>
+<style>.page-head h1{font:var(--weight-semibold) var(--text-subheading)}</style>
+</head>
+<body data-page="scan-jobs">
+<main class="content" hidden>
+  <div class="sheet">
+    <div class="page-head">
+      <div class="page-head-row">
+        <h1>掃描作業</h1>
+      </div>
+      <p class="page-desc">管理每一次掃描作業：上傳外部掃描工具的結果檔，校對弱點後產出報告</p>
+    </div>
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <div class="view-toggle deselectable" id="typeToggle" data-view-group="scan-type" role="group" aria-label="檢測類型">
+          <button type="button" class="btn btn-sm btn-secondary" data-view="host">主機弱掃</button>
+          <button type="button" class="btn btn-sm btn-secondary" data-view="web">Web 弱掃</button>
+        </div>
+        <div class="view-toggle tone-toggle multi-select" id="statusToggle" data-view-group="scan-status" role="group" aria-label="狀態">
+          <button type="button" class="btn btn-sm btn-secondary" data-view="done" data-tone="success">已完成</button>
+          <button type="button" class="btn btn-sm btn-secondary" data-view="running" data-tone="info">掃描中</button>
+          <button type="button" class="btn btn-sm btn-secondary" data-view="failed" data-tone="danger">失敗</button>
+        </div>
+        <span class="toolbar-sep"></span>
+        <div class="filter-chips">
+          <span class="chip setting" data-field="每頁顯示">每頁顯示：10 筆 <i class="fa-solid fa-sort"></i>
+            <div class="chip-menu"><div class="current">10 筆</div><div>20 筆</div><div>50 筆</div><div>100 筆</div></div>
+          </span>
+          <span class="chip setting" data-field="年度">年度：2026 <i class="fa-solid fa-sort"></i>
+            <div class="chip-menu"><div class="current">2026</div><div>2025</div><div>全部</div></div>
+          </span>
+        </div>
+        <span class="count-note">共 4 筆</span>
+      </div>
+      <div class="toolbar-actions">
+        <button class="btn btn-secondary btn-sm"><i class="fa-solid fa-rotate"></i>重新整理</button>
+        <button class="btn btn-primary btn-sm" data-open="#uploadScan"><i class="fa-solid fa-upload"></i>上傳掃描</button>
+      </div>
+    </div>
+    <div class="table cols-fixed scroll-x">
+      <table>
+        <colgroup>
+          <col style="width:200px">
+          <col style="width:120px">
+          <col style="width:150px">
+          <col style="width:130px">
+          <col style="width:110px">
+          <col style="width:180px">
+        </colgroup>
+        <thead>
+          <tr>
+            <th class="sticky-l">掃描名稱 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i>
+              <div class="col-menu">
+                <div class="hint">關鍵字篩選</div>
+                <input class="kw" type="text" placeholder="輸入掃描名稱關鍵字">
+              </div>
+            </th>
+            <th>檢測類型 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i>
+              <div class="col-menu">
+                <div class="hint">欄位篩選</div>
+                <label><input type="checkbox"><span>初掃</span></label>
+                <label><input type="checkbox"><span>複掃</span></label>
+              </div>
+            </th>
+            <th>完成時間 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入完成時間關鍵字"></div></th>
+            <th>掃描狀態 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">欄位篩選</div><label><input type="checkbox"><span>已完成</span></label><label><input type="checkbox"><span>掃描中</span></label><label><input type="checkbox"><span>解析失敗</span></label></div></th>
+            <th>報告狀態 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">欄位篩選</div><label><input type="checkbox"><span>未開始</span></label><label><input type="checkbox"><span>潤飾中</span></label><label><input type="checkbox"><span>待送出</span></label></div></th>
+            <th class="sticky-r" style="text-align:right">操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="sticky-l">主機弱掃</td>
+            <td><span class="tag tag-success">複掃</span></td>
+            <td>2026/09/04 15:50</td>
+            <td><span class="tag tag-success">已完成</span></td>
+            <td><span class="tag tag-info">潤飾中</span></td>
+            <td class="sticky-r"><div class="row-actions" style="justify-content:flex-end">
+              <a class="row-action detail" href="scan-detail.html">詳細資訊</a>
+              <span class="row-action danger" data-open="#delScan">刪除</span>
+            </div></td>
+          </tr>
+          <tr>
+            <td class="sticky-l">主機弱掃</td>
+            <td><span class="tag tag-info">初掃</span></td>
+            <td>2026/09/03 11:18</td>
+            <td><span class="tag tag-success">已完成</span></td>
+            <td><span class="tag tag-warning">待送出</span></td>
+            <td class="sticky-r"><div class="row-actions" style="justify-content:flex-end">
+              <a class="row-action detail" href="scan-detail.html">詳細資訊</a>
+              <span class="row-action danger" data-open="#delScan">刪除</span>
+            </div></td>
+          </tr>
+          <tr>
+            <td class="sticky-l">Web 弱掃</td>
+            <td><span class="tag tag-info">初掃</span></td>
+            <td>—</td>
+            <td><span class="tag tag-info">掃描中</span></td>
+            <td><span class="tag tag-gray">未開始</span></td>
+            <td class="sticky-r"><div class="row-actions" style="justify-content:flex-end">
+              <span class="row-action detail" style="color:var(--text-disable);cursor:default">詳細資訊</span>
+              <span class="row-action danger" data-open="#delScan">刪除</span>
+            </div></td>
+          </tr>
+          <tr>
+            <td class="sticky-l">主機弱掃 · 補掃測試網段</td>
+            <td><span class="tag tag-info">初掃</span></td>
+            <td>2026/09/02 09:40</td>
+            <td><span class="tag tag-danger">解析失敗</span></td>
+            <td><span class="tag tag-gray">未開始</span></td>
+            <td class="sticky-r"><div class="row-actions" style="justify-content:flex-end">
+              <span class="row-action action">重新解析</span>
+              <span class="row-action danger" data-open="#delScan">刪除</span>
+            </div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pagination">
+      <button class="page current">1</button>
+      <button class="page"><i class="fa-solid fa-angle-right"></i></button>
+      <button class="page"><i class="fa-solid fa-angles-right"></i></button>
+      <span class="jump">跳至
+        <span class="mini-input">1 <i class="fa-solid fa-angle-down"></i></span>
+        頁
+      </span>
+    </div>
+  </div>
+</main>
+<div class="overlay" id="uploadScan">
+  <div class="modal">
+    <div class="modal-header">上傳掃描結果</div>
+    <div class="modal-body">
+      <div class="field">
+        <label>檢測類型 <span class="req">*</span></label>
+        <div class="selector"><span>主機弱掃</span><i class="fa-solid fa-angle-down"></i></div>
+      </div>
+      <div class="field">
+        <label>掃描階段 <span class="req">*</span></label>
+        <div class="choice-group">
+          <label class="radio-row"><input type="radio" name="stage" checked> 初掃</label>
+          <label class="radio-row"><input type="radio" name="stage"> 複掃</label>
+        </div>
+      </div>
+      <div class="field">
+        <label>來源檔 <span class="req">*</span></label>
+        <div class="card" style="text-align:center;padding:var(--space-xl);border-style:dashed">
+          <i class="fa-solid fa-file-arrow-up" style="font-size:24px;color:var(--text-disable)"></i>
+          <p class="help" style="margin-top:var(--space-xs)">拖曳 Nessus / Acunetix 匯出檔到這裡，或點擊選擇（.xlsx / .html / .csv）</p>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" data-close>取消</button>
+      <button class="btn btn-primary" data-close>開始解析</button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="delScan">
+  <div class="modal" style="width:440px">
+    <div class="modal-body">
+      <p style="font:var(--weight-semibold) var(--text-body);color:var(--tag-red-text)">確定要刪除這個掃描作業嗎？</p>
+      <p class="help">刪除後，這次掃描的弱點校對與已產生的報告草稿都會一併移除，無法復原。</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" data-close>取消</button>
+      <button class="btn btn-danger" data-close>刪除</button>
+    </div>
+  </div>
+</div>
+<script src="scan-shell.js"></script>
+<script src="../assets/kit.js"></script>
+</body>
+</html>

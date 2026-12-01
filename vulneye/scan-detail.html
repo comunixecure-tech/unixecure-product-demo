@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VulnEye｜掃描作業詳情</title>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/kit.css">
+<script src="https://kit.fontawesome.com/ad292225f2.js" crossorigin="anonymous"></script>
+<style>.page-title{font:var(--weight-semibold) var(--text-subheading);margin-bottom:var(--space-m)}.scope-kpis>.kpi,.scope-cards .chart-card{background:var(--bg-hover)}.scope-cards .chart-donut-wrap.is-corner{background:transparent}.review-grid h4{font:var(--weight-semibold) var(--text-button);margin-bottom:var(--space-xs);display:flex;align-items:center;gap:var(--space-xs)}textarea.kb-field{display:block;width:100%;height:auto;min-height:0;resize:none}.kb-mode{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-xs);margin-bottom:var(--space-xs);font:var(--weight-regular) var(--text-caption2);color:var(--text-disable)}.kb-off-note{margin-bottom:var(--space-s);font:var(--weight-regular) var(--text-caption);color:var(--text-color)}.kb-mode-text{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-xs)}.kb-mode :is(.fa-solid,svg){font-size:12px}.kb-mode .is-pending{color:var(--text-color)}.kb-mode .checkbox-row{font:var(--weight-regular) var(--text-caption2);color:var(--text-color)}.rp-step{display:flex;align-items:center;gap:var(--space-xs);font:var(--weight-semibold) var(--text-subheading);margin-bottom:var(--space-s)}.dl-row{display:flex;flex-wrap:wrap;gap:var(--space-xs);margin-bottom:var(--space-xs)}.submit-client,.compare-action{display:flex;align-items:center;gap:var(--space-xs)}.diff-baseline{display:flex;align-items:center;gap:var(--space-s);margin-bottom:var(--space-m);font:var(--weight-regular) var(--text-caption)}.diff-baseline>label{font-weight:var(--weight-semibold);color:var(--text-color)}</style>
+</head>
+<body data-page="scan-detail" data-crumb-last="主機弱掃 第 2 次" data-scan-type="rescan">
+<main class="content" hidden>
+  <div class="sheet">
+    <h1 class="page-title">主機弱掃</h1>
+    <dl class="def-list" style="margin-bottom:var(--space-m)">
+      <dt>檢測類型</dt><dd><span class="tag tag-success">複掃</span> 第 2 次</dd>
+      <dt>完成時間</dt><dd>2026/09/04 15:50</dd>
+      <dt style="align-self:center">原始報告檔</dt>
+      <dd style="display:flex; align-items:center; gap:var(--space-s); flex-wrap:wrap">
+        <button class="btn btn-secondary"><i class="fa-solid fa-download"></i>demo_hosts.xlsx</button>
+        <button class="btn btn-secondary"><i class="fa-solid fa-download"></i>demo_details.html</button>
+        <button class="btn btn-secondary"><i class="fa-solid fa-download"></i>demo_raw.csv</button>
+      </dd>
+    </dl>
+    <div class="page-tabs">
+      <button class="page-tab active" data-panel="review">弱點校對清單</button>
+      <button class="page-tab" data-panel="report">本次報告</button>
+      <button class="page-tab" data-panel="compare">與前次比對</button>
+    </div>
+    <section class="tab-panel" data-panel-id="review">
+      <div class="section">
+        <div class="kpi-row scope-kpis" style="margin-bottom:var(--space-xs)">
+          <div class="kpi">
+            <span class="kpi-label">範圍主機</span>
+            <div class="kpi-line"><span class="kpi-num">7</span></div>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">弱點項目</span>
+            <div class="kpi-line"><span class="kpi-num">72</span></div>
+          </div>
+        </div>
+        <div class="dash-grid scope-cards" style="margin-top:0; margin-bottom:var(--space-m)">
+          <div class="chart-card span-2">
+            <div class="chart-head">
+              <h3>嚴重度分佈</h3>
+              <div class="tools">
+                <i class="fa-solid fa-table-cells" title="切換表格檢視"></i>
+                <i class="fa-solid fa-chart-pie" title="切換圖表檢視"></i>
+                <i class="fa-solid fa-up-right-and-down-left-from-center" title="展開"></i>
+                <i class="fa-solid fa-ellipsis-vertical" title="更多"></i>
+              </div>
+            </div>
+            <div class="chart-donut-wrap is-corner">
+              <div class="chart-donut" style="background:conic-gradient(var(--critical-500) 0 2.8%, var(--danger-500) 2.8% 6.9%, var(--warning-500) 6.9% 19.4%, var(--success-500) 19.4% 22.2%, var(--info-500) 22.2% 100%)"></div>
+              <div class="chart-legend">
+                <span class="lg"><span class="dot" style="background:var(--critical-500)"></span>緊急 <span class="val">2</span></span>
+                <span class="lg"><span class="dot" style="background:var(--danger-500)"></span>高 <span class="val">3</span></span>
+                <span class="lg"><span class="dot" style="background:var(--warning-500)"></span>中 <span class="val">9</span></span>
+                <span class="lg"><span class="dot" style="background:var(--success-500)"></span>低 <span class="val">2</span></span>
+                <span class="lg"><span class="dot" style="background:var(--info-500)"></span>資訊 <span class="val">56</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="chart-card span-2">
+            <div class="chart-head">
+              <h3>標記分佈</h3>
+              <div class="tools">
+                <i class="fa-solid fa-table-cells" title="切換表格檢視"></i>
+                <i class="fa-solid fa-chart-pie" title="切換圖表檢視"></i>
+                <i class="fa-solid fa-up-right-and-down-left-from-center" title="展開"></i>
+                <i class="fa-solid fa-ellipsis-vertical" title="更多"></i>
+              </div>
+            </div>
+            <div class="chart-donut-wrap is-corner">
+              <div class="chart-donut" style="background:conic-gradient(var(--info-500) 0 95.8%, var(--danger-500) 95.8% 98.6%, var(--gray-300) 98.6% 100%)"></div>
+              <div class="chart-legend">
+                <span class="lg"><span class="dot" style="background:var(--info-500)"></span>列入 <span class="val">69</span></span>
+                <span class="lg"><span class="dot" style="background:var(--danger-500)"></span>誤報 <span class="val">2</span></span>
+                <span class="lg"><span class="dot" style="background:var(--gray-300)"></span>忽略 <span class="val">1</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="chart-card span-2">
+            <div class="chart-head">
+              <div class="stat-toggle" data-tab-group="proof-scope">
+                <span class="stat-toggle-item active" data-panel="in">列入校對進度</span>
+                <span class="stat-toggle-sep">｜</span>
+                <span class="stat-toggle-item" data-panel="all">全部校對進度</span>
+              </div>
+              <div class="tools">
+                <i class="fa-solid fa-up-right-and-down-left-from-center" title="展開"></i>
+                <i class="fa-solid fa-ellipsis-vertical" title="更多"></i>
+              </div>
+            </div>
+            <div class="tab-panel" data-tab-group="proof-scope" data-panel-id="in">
+              <div class="chart-donut-wrap is-corner">
+                <div class="chart-donut" style="background:conic-gradient(var(--success-500) 0 0%, var(--gray-300) 0% 100%)"></div>
+                <div class="chart-legend">
+                  <span class="lg"><span class="dot" style="background:var(--success-500)"></span>已校對 <span class="val">0</span></span>
+                  <span class="lg"><span class="dot" style="background:var(--gray-300)"></span>未校對 <span class="val">69</span></span>
+                </div>
+                <div class="chart-rate">待補 61 筆缺補充內容</div>
+              </div>
+            </div>
+            <div class="tab-panel" data-tab-group="proof-scope" data-panel-id="all" hidden>
+              <div class="chart-donut-wrap is-corner">
+                <div class="chart-donut" style="background:conic-gradient(var(--success-500) 0 0%, var(--gray-300) 0% 95.8%, var(--gray-500) 95.8% 100%)"></div>
+                <div class="chart-legend">
+                  <span class="lg"><span class="dot" style="background:var(--success-500)"></span>已校對 <span class="val">0</span></span>
+                  <span class="lg"><span class="dot" style="background:var(--gray-300)"></span>未校對 <span class="val">69</span></span>
+                  <span class="lg"><span class="dot" style="background:var(--gray-500)"></span>不需校對 <span class="val">3</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="toolbar-flow">
+          <div class="toolbar-toggles">
+            <div class="view-toggle" id="viewToggle" role="group" aria-label="分組方式">
+              <button type="button" class="btn btn-sm btn-primary" data-view="by-host">依主機</button>
+              <button type="button" class="btn btn-sm btn-secondary" data-view="by-vuln">依弱點</button>
+            </div>
+          </div>
+          <div class="input input-sm toolbar-search">
+            <input type="text" placeholder="主機 IP / 名稱 / 弱點名稱" aria-label="關鍵字">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </div>
+          <span class="toolbar-sep"></span>
+          <div class="bulk-bar" id="bulkBarHost" data-view-panel="by-host">
+            <div class="bulk-lead">
+              <div class="filter-chips" style="margin:0">
+              <span class="chip setting" data-field="每頁顯示">每頁顯示：10 筆 <i class="fa-solid fa-sort"></i>
+                <div class="chip-menu"><div class="current">10 筆</div><div>20 筆</div><div>50 筆</div><div>100 筆</div></div>
+              </span>
+              <span class="chip setting" data-field="標記">標記：全部 <i class="fa-solid fa-sort"></i>
+                <div class="chip-menu"><div class="current">全部</div><div>列入</div><div>誤報</div><div>忽略</div></div>
+              </span>
+              <span class="chip setting" data-field="校對">校對：全部 <i class="fa-solid fa-sort"></i>
+                <div class="chip-menu"><div class="current">全部</div><div>已校對</div><div>未校對</div></div>
+              </span>
+              </div>
+              <span class="count-note">共 7 筆 · 已選取 <span class="bulk-count">0</span> 筆</span>
+            </div>
+            <div class="bulk-actions">
+              <div class="bulk-mark">
+                <button type="button" class="btn btn-secondary btn-sm bulk-mark-toggle" disabled>標記 <i class="fa-solid fa-angle-down"></i></button>
+                <div class="dropdown">
+                  <div class="dropdown-option" data-bulk-action="fp">誤報</div>
+                  <div class="dropdown-option" data-bulk-action="ignore">忽略</div>
+                  <div class="dropdown-option" data-bulk-action="normal">列入</div>
+                </div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" data-bulk-action="unreviewed" disabled>標示未校對</button>
+              <button type="button" class="btn btn-primary btn-sm" data-bulk-action="reviewed" disabled><i class="fa-solid fa-check"></i>標示已校對</button>
+            </div>
+          </div>
+          <div class="bulk-bar" id="bulkBarVuln" data-view-panel="by-vuln" hidden>
+            <div class="bulk-lead">
+              <div class="filter-chips" style="margin:0">
+              <span class="chip setting" data-field="每頁顯示">每頁顯示：10 筆 <i class="fa-solid fa-sort"></i>
+                <div class="chip-menu"><div class="current">10 筆</div><div>20 筆</div><div>50 筆</div><div>100 筆</div></div>
+              </span>
+              <span class="chip setting" data-field="標記">標記：全部 <i class="fa-solid fa-sort"></i>
+                <div class="chip-menu"><div class="current">全部</div><div>列入</div><div>誤報</div><div>忽略</div></div>
+              </span>
+              <span class="chip setting" data-field="校對">校對：全部 <i class="fa-solid fa-sort"></i>
+                <div class="chip-menu"><div class="current">全部</div><div>已校對</div><div>未校對</div></div>
+              </span>
+              </div>
+              <span class="count-note">共 72 筆 · 已選取 <span class="bulk-count">0</span> 筆</span>
+            </div>
+            <div class="bulk-actions">
+              <div class="bulk-mark">
+                <button type="button" class="btn btn-secondary btn-sm bulk-mark-toggle" disabled>標記 <i class="fa-solid fa-angle-down"></i></button>
+                <div class="dropdown">
+                  <div class="dropdown-option" data-bulk-action="fp">誤報</div>
+                  <div class="dropdown-option" data-bulk-action="ignore">忽略</div>
+                  <div class="dropdown-option" data-bulk-action="normal">列入</div>
+                </div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" data-bulk-action="unreviewed" disabled>標示未校對</button>
+              <button type="button" class="btn btn-primary btn-sm" data-bulk-action="reviewed" disabled><i class="fa-solid fa-check"></i>標示已校對</button>
+            </div>
+          </div>
+        </div>
+        <div class="rvw-view" data-view-panel="by-host">
+          <div class="table cols-fixed">
+            <table>
+              <colgroup>
+                <col style="width:60px"><col style="width:176px"><col style="width:92px"><col style="width:176px"><col style="width:104px">
+                <col style="width:76px"><col style="width:76px"><col style="width:76px"><col style="width:76px"><col style="width:76px">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th class="cb-cell"><input type="checkbox"></th>
+                  <th>主機 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入主機關鍵字"></div></th>
+                  <th class="num-col">弱點數 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入弱點數關鍵字"></div></th>
+                  <th>作業系統 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">欄位篩選</div><label><input type="checkbox"><span>Windows Server 2012 R2</span></label><label><input type="checkbox"><span>Windows Server 2019</span></label><label><input type="checkbox"><span>Windows Server 2022</span></label></div></th>
+                  <th class="num-col">發生位置 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入發生位置關鍵字"></div></th>
+                  <th class="num-col">緊急 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入緊急關鍵字"></div></th>
+                  <th class="num-col">高 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入高關鍵字"></div></th>
+                  <th class="num-col">中 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu" style="left:auto;right:var(--table-padding-h)"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入中關鍵字"></div></th>
+                  <th class="num-col">低 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu" style="left:auto;right:var(--table-padding-h)"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入低關鍵字"></div></th>
+                  <th class="num-col">資訊 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu" style="left:auto;right:var(--table-padding-h)"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入資訊關鍵字"></div></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-group="h1">
+                  <td class="cb-cell"><button class="expander" data-toggle="h1"><i class="fa-solid fa-angle-right"></i></button><input type="checkbox" class="row-cb"></td>
+                  <td class="row-toggle">192.0.2.21</td>
+                  <td class="num-col"><span class="row-action detail row-toggle">31</span></td>
+<td>Windows Server 2012 R2</td><td class="num-col">40</td><td class="num-col"><span class="tag tag-critical">2</span></td><td class="num-col"><span class="tag tag-danger">3</span></td><td class="num-col"><span class="tag tag-warning">5</span></td><td class="num-col"><span class="tag tag-success">2</span></td><td class="num-col"><span class="tag tag-info">28</span></td></tr>
+                <tr class="subrow collapsed" data-child="h1">
+                  <td colspan="10">
+                    <div class="subtable">
+                      <table>
+                        <thead><tr><th class="cb-cell"></th><th>弱點名稱 <i class="fa-solid fa-sort"></i></th><th>內容來源 <i class="fa-solid fa-sort"></i></th><th>發生位置 <i class="fa-solid fa-sort"></i></th><th>嚴重度 <i class="fa-solid fa-sort"></i></th><th>標記 <i class="fa-solid fa-sort"></i></th><th>校對 <i class="fa-solid fa-sort"></i></th><th style="text-align:right">操作</th></tr></thead>
+                        <tbody>
+                          <tr><td class="cb-cell"><input type="checkbox" class="row-cb"></td><td>Outdated Database Engine Version</td><td><span class="tag tag-gray">知識庫</span></td><td>5432/tcp</td><td><span class="tag tag-critical">緊急</span></td><td><span class="tag tag-info">列入</span></td><td><span class="tag tag-gray">未校對</span></td><td><div class="row-actions" style="justify-content:flex-end"><span class="row-action action" data-open="#reviewVuln">編輯</span></div></td></tr>
+                          <tr><td class="cb-cell"><input type="checkbox" class="row-cb"></td><td>End-of-Support Operating System</td><td><span class="tag tag-gray">知識庫</span></td><td>445/tcp</td><td><span class="tag tag-critical">緊急</span></td><td><span class="tag tag-info">列入</span></td><td><span class="tag tag-gray">未校對</span></td><td><div class="row-actions" style="justify-content:flex-end"><span class="row-action action" data-open="#reviewVuln">編輯</span></div></td></tr>
+                          <tr><td class="cb-cell"><input type="checkbox" class="row-cb"></td><td>Database Listener Misconfiguration</td><td><span class="tag tag-gray">知識庫</span></td><td>1433/tcp</td><td><span class="tag tag-danger">高</span></td><td><span class="tag tag-info">列入</span></td><td><span class="tag tag-success">已校對</span></td><td><div class="row-actions" style="justify-content:flex-end"><span class="row-action action" data-open="#reviewVuln">編輯</span></div></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-group="h2">
+                  <td class="cb-cell"><button class="expander" data-toggle="h2"><i class="fa-solid fa-angle-right"></i></button><input type="checkbox" class="row-cb"></td>
+                  <td class="row-toggle">192.0.2.34</td>
+                  <td class="num-col"><span class="row-action detail row-toggle">28</span></td>
+<td>Windows Server 2019</td><td class="num-col">69</td><td class="num-col">—</td><td class="num-col">—</td><td class="num-col"><span class="tag tag-warning">8</span></td><td class="num-col">—</td><td class="num-col"><span class="tag tag-info">61</span></td></tr>
+                <tr class="subrow collapsed" data-child="h2">
+                  <td colspan="10">
+                    <div class="subtable">
+                      <table>
+                        <thead><tr><th class="cb-cell"></th><th>弱點名稱 <i class="fa-solid fa-sort"></i></th><th>內容來源 <i class="fa-solid fa-sort"></i></th><th>發生位置 <i class="fa-solid fa-sort"></i></th><th>嚴重度 <i class="fa-solid fa-sort"></i></th><th>標記 <i class="fa-solid fa-sort"></i></th><th>校對 <i class="fa-solid fa-sort"></i></th><th style="text-align:right">操作</th></tr></thead>
+                        <tbody>
+                          <tr><td class="cb-cell"><input type="checkbox" class="row-cb"></td><td>Untrusted TLS Certificate</td><td><span class="tag tag-gray">知識庫</span></td><td>3389/tcp</td><td><span class="tag tag-warning">中</span></td><td><span class="tag tag-info">列入</span></td><td><span class="tag tag-gray">未校對</span></td><td><div class="row-actions" style="justify-content:flex-end"><span class="row-action action" data-open="#reviewVuln">編輯</span></div></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-group="h3">
+                  <td class="cb-cell"><button class="expander" data-toggle="h3"><i class="fa-solid fa-angle-right"></i></button><input type="checkbox" class="row-cb"></td>
+                  <td class="row-toggle">192.0.2.52</td>
+                  <td class="num-col"><span class="row-action detail row-toggle">33</span></td>
+<td>Windows Server 2019</td><td class="num-col">103</td><td class="num-col">—</td><td class="num-col">—</td><td class="num-col"><span class="tag tag-warning">6</span></td><td class="num-col">—</td><td class="num-col"><span class="tag tag-info">97</span></td></tr>
+                <tr class="subrow collapsed" data-child="h3">
+                  <td colspan="10">
+                    <div class="subtable">
+                      <table>
+                        <thead><tr><th class="cb-cell"></th><th>弱點名稱 <i class="fa-solid fa-sort"></i></th><th>內容來源 <i class="fa-solid fa-sort"></i></th><th>發生位置 <i class="fa-solid fa-sort"></i></th><th>嚴重度 <i class="fa-solid fa-sort"></i></th><th>標記 <i class="fa-solid fa-sort"></i></th><th>校對 <i class="fa-solid fa-sort"></i></th><th style="text-align:right">操作</th></tr></thead>
+                        <tbody>
+                          <tr><td class="cb-cell"><input type="checkbox" class="row-cb"></td><td>Untrusted TLS Certificate</td><td><span class="tag tag-gray">知識庫</span></td><td>25/tcp</td><td><span class="tag tag-warning">中</span></td><td><span class="tag tag-info">列入</span></td><td><span class="tag tag-gray">未校對</span></td><td><div class="row-actions" style="justify-content:flex-end"><span class="row-action action" data-open="#reviewVuln">編輯</span></div></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-group="h4">
+                  <td class="cb-cell"><button class="expander" data-toggle="h4"><i class="fa-solid fa-angle-right"></i></button><input type="checkbox" class="row-cb"></td>
+                  <td class="row-toggle">192.0.2.63</td>
+                  <td class="num-col"><span class="row-action detail row-toggle">24</span></td>
+<td>Windows Server 2019</td><td class="num-col">48</td><td class="num-col">—</td><td class="num-col">—</td><td class="num-col"><span class="tag tag-warning">3</span></td><td class="num-col">—</td><td class="num-col"><span class="tag tag-info">45</span></td></tr>
+                <tr class="subrow collapsed" data-child="h4">
+                  <td colspan="10">
+                    <div class="subtable">
+                      <table>
+                        <thead><tr><th class="cb-cell"></th><th>弱點名稱 <i class="fa-solid fa-sort"></i></th><th>內容來源 <i class="fa-solid fa-sort"></i></th><th>發生位置 <i class="fa-solid fa-sort"></i></th><th>嚴重度 <i class="fa-solid fa-sort"></i></th><th>標記 <i class="fa-solid fa-sort"></i></th><th>校對 <i class="fa-solid fa-sort"></i></th><th style="text-align:right">操作</th></tr></thead>
+                        <tbody>
+                          <tr><td class="cb-cell"><input type="checkbox" class="row-cb"></td><td>Untrusted TLS Certificate</td><td><span class="tag tag-gray">知識庫</span></td><td>636/tcp</td><td><span class="tag tag-warning">中</span></td><td><span class="tag tag-info">列入</span></td><td><span class="tag tag-gray">未校對</span></td><td><div class="row-actions" style="justify-content:flex-end"><span class="row-action action" data-open="#reviewVuln">編輯</span></div></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-group="h5">
+                  <td class="cb-cell"><button class="expander" data-toggle="h5"><i class="fa-solid fa-angle-right"></i></button><input type="checkbox" class="row-cb"></td>
+                  <td class="row-toggle">192.0.2.64</td>
+                  <td class="num-col"><span class="row-action detail row-toggle">24</span></td>
+<td>Windows Server 2019</td><td class="num-col">48</td><td class="num-col">—</td><td class="num-col">—</td><td class="num-col"><span class="tag tag-warning">3</span></td><td class="num-col">—</td><td class="num-col"><span class="tag tag-info">45</span></td></tr>
+                <tr class="subrow collapsed" data-child="h5">
+                  <td colspan="10">
+                    <div class="subtable">
+                      <table>
+                        <thead><tr><th class="cb-cell"></th><th>弱點名稱 <i class="fa-solid fa-sort"></i></th><th>內容來源 <i class="fa-solid fa-sort"></i></th><th>發生位置 <i class="fa-solid fa-sort"></i></th><th>嚴重度 <i class="fa-solid fa-sort"></i></th><th>標記 <i class="fa-solid fa-sort"></i></th><th>校對 <i class="fa-solid fa-sort"></i></th><th style="text-align:right">操作</th></tr></thead>
+                        <tbody>
+                          <tr><td class="cb-cell"><input type="checkbox" class="row-cb"></td><td>Untrusted TLS Certificate</td><td><span class="tag tag-gray">知識庫</span></td><td>636/tcp</td><td><span class="tag tag-warning">中</span></td><td><span class="tag tag-info">列入</span></td><td><span class="tag tag-gray">未校對</span></td><td><div class="row-actions" style="justify-content:flex-end"><span class="row-action action" data-open="#reviewVuln">編輯</span></div></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-group="h6">
+                  <td class="cb-cell"><button class="expander" data-toggle="h6"><i class="fa-solid fa-angle-right"></i></button><input type="checkbox" class="row-cb"></td>
+                  <td class="row-toggle">192.0.2.77</td>
+                  <td class="num-col"><span class="row-action detail row-toggle">26</span></td>
+<td>Windows Server 2019</td><td class="num-col">54</td><td class="num-col">—</td><td class="num-col">—</td><td class="num-col"><span class="tag tag-warning">4</span></td><td class="num-col">—</td><td class="num-col"><span class="tag tag-info">50</span></td></tr>
+                <tr class="subrow collapsed" data-child="h6">
+                  <td colspan="10">
+                    <div class="subtable">
+                      <table>
+                        <thead><tr><th class="cb-cell"></th><th>弱點名稱 <i class="fa-solid fa-sort"></i></th><th>內容來源 <i class="fa-solid fa-sort"></i></th><th>發生位置 <i class="fa-solid fa-sort"></i></th><th>嚴重度 <i class="fa-solid fa-sort"></i></th><th>標記 <i class="fa-solid fa-sort"></i></th><th>校對 <i class="fa-solid fa-sort"></i></th><th style="text-align:right">操作</th></tr></thead>
+                        <tbody>
+                          <tr><td class="cb-cell"><input type="checkbox" class="row-cb"></td><td>Missing HSTS Header</td><td><span class="tag tag-gray">原始報告</span></td><td>443/tcp</td><td><span class="tag tag-warning">中</span></td><td><span class="tag tag-info">列入</span></td><td><span class="tag tag-gray">未校對</span></td><td><div class="row-actions" style="justify-content:flex-end"><span class="row-action action" data-open="#reviewVuln">編輯</span></div></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-group="h7">
+                  <td class="cb-cell"><button class="expander" data-toggle="h7"><i class="fa-solid fa-angle-right"></i></button><input type="checkbox" class="row-cb"></td>
+                  <td class="row-toggle">192.0.2.90</td>
+                  <td class="num-col"><span class="row-action detail row-toggle">19</span></td>
+<td>Windows Server 2022</td><td class="num-col">37</td><td class="num-col">—</td><td class="num-col">—</td><td class="num-col">—</td><td class="num-col">—</td><td class="num-col"><span class="tag tag-info">37</span></td></tr>
+                <tr class="subrow collapsed" data-child="h7">
+                  <td colspan="10">
+                    <div class="subtable">
+                      <table>
+                        <thead><tr><th class="cb-cell"></th><th>弱點名稱 <i class="fa-solid fa-sort"></i></th><th>內容來源 <i class="fa-solid fa-sort"></i></th><th>發生位置 <i class="fa-solid fa-sort"></i></th><th>嚴重度 <i class="fa-solid fa-sort"></i></th><th>標記 <i class="fa-solid fa-sort"></i></th><th>校對 <i class="fa-solid fa-sort"></i></th><th style="text-align:right">操作</th></tr></thead>
+                        <tbody>
+                          <tr><td class="cb-cell"><input type="checkbox" class="row-cb"></td><td>Service Fingerprint Information</td><td><span class="tag tag-gray">自己填</span></td><td>1433/tcp</td><td><span class="tag tag-info">資訊</span></td><td><span class="tag tag-danger">誤報</span></td><td>—</td><td><div class="row-actions" style="justify-content:flex-end"><span class="row-action action" data-open="#reviewVuln">編輯</span></div></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <button class="page current">1</button><button class="page">2</button><button class="page">3</button><span class="page">…</span><button class="page">12</button>
+            <button class="page"><i class="fa-solid fa-angle-right"></i></button>
+            <button class="page"><i class="fa-solid fa-angles-right"></i></button>
+            <span class="jump">跳至 <span class="mini-input">1 <i class="fa-solid fa-angle-down"></i></span> 頁</span>
+          </div>
+        </div>
+        <div class="rvw-view" data-view-panel="by-vuln" hidden>
+          <div class="table cols-fixed">
+            <table>
+              <colgroup><col style="width:44px"><col style="width:108px"><col><col style="width:104px"><col style="width:116px"><col style="width:104px"><col style="width:96px"><col style="width:96px"><col style="width:72px"></colgroup>
+              <thead>
+                <tr>
+                  <th class="cb-cell"><input type="checkbox"></th>
+                  <th>嚴重度 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i>
+                    <div class="col-menu"><div class="hint">欄位篩選</div>
+                      <label><input type="checkbox"><span>緊急</span></label>
+                      <label><input type="checkbox"><span>高</span></label>
+                      <label><input type="checkbox"><span>中</span></label>
+                      <label><input type="checkbox"><span>低</span></label>
+                      <label><input type="checkbox"><span>資訊</span></label>
+                    </div>
+                  </th>
+                  <th>弱點名稱 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i>
+                    <div class="col-menu"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入弱點名稱關鍵字"></div>
+                  </th>
+                  <th>內容來源 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">欄位篩選</div><label><input type="checkbox"><span>知識庫</span></label><label><input type="checkbox"><span>原始報告</span></label><label><input type="checkbox"><span>自己填</span></label></div></th>
+                  <th class="num-col">影響裝置數 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入影響裝置數關鍵字"></div></th>
+                  <th class="num-col">發生位置 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入發生位置關鍵字"></div></th>
+                  <th>標記 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu" style="left:auto;right:var(--table-padding-h)"><div class="hint">欄位篩選</div><label><input type="checkbox"><span>列入</span></label><label><input type="checkbox"><span>誤報</span></label><label><input type="checkbox"><span>忽略</span></label></div></th>
+                  <th>校對 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu" style="left:auto;right:var(--table-padding-h)"><div class="hint">欄位篩選</div><label><input type="checkbox"><span>已校對</span></label><label><input type="checkbox"><span>未校對</span></label></div></th>
+                  <th style="text-align:right">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="cb-cell"><input type="checkbox" class="row-cb"></td>
+                  <td><span class="tag tag-critical">緊急</span></td>
+                  <td>Outdated Database Engine Version</td>
+                  <td><span class="tag tag-gray">知識庫</span></td>
+                  <td class="num-col">1</td>
+                  <td class="num-col">1</td>
+                  <td><span class="tag tag-info">列入</span></td>
+                  <td><span class="tag tag-gray">未校對</span></td>
+                  <td><div class="row-actions" style="justify-content:flex-end"><span class="row-action action" data-open="#reviewVuln">編輯</span></div></td>
+                </tr>
+                <tr>
+                  <td class="cb-cell"><input type="checkbox" class="row-cb"></td>
+                  <td><span class="tag tag-critical">緊急</span></td>
+                  <td>End-of-Support Operating System</td>
+                  <td><span class="tag tag-gray">知識庫</span></td>
+                  <td class="num-col">1</td>
+                  <td class="num-col">1</td>
+                  <td><span class="tag tag-info">列入</span></td>
+                  <td><span class="tag tag-gray">未校對</span></td>
+                  <td><div class="row-actions" style="justify-content:flex-end"><span class="row-action action" data-open="#reviewVuln">編輯</span></div></td>
+                </tr>
+                <tr>
+                  <td class="cb-cell"><input type="checkbox" class="row-cb"></td>
+                  <td><span class="tag tag-danger">高</span></td>
+                  <td>Database Listener Misconfiguration</td>
+                  <td><span class="tag tag-gray">知識庫</span></td>
+                  <td class="num-col">1</td>
+                  <td class="num-col">1</td>
+                  <td><span class="tag tag-info">列入</span></td>
+                  <td><span class="tag tag-success">已校對</span></td>
+                  <td><div class="row-actions" style="justify-content:flex-end"><span class="row-action action" data-open="#reviewVuln">編輯</span></div></td>
+                </tr>
+                <tr>
+                  <td class="cb-cell"><input type="checkbox" class="row-cb"></td>
+                  <td><span class="tag tag-warning">中</span></td>
+                  <td>Untrusted TLS Certificate</td>
+                  <td><span class="tag tag-gray">知識庫</span></td>
+                  <td class="num-col">6</td>
+                  <td class="num-col">11</td>
+                  <td><span class="tag tag-info">列入</span></td>
+                  <td><span class="tag tag-gray">未校對</span></td>
+                  <td><div class="row-actions" style="justify-content:flex-end"><span class="row-action action" data-open="#reviewVuln">編輯</span></div></td>
+                </tr>
+                <tr>
+                  <td class="cb-cell"><input type="checkbox" class="row-cb"></td>
+                  <td><span class="tag tag-warning">中</span></td>
+                  <td>Missing HSTS Header</td>
+                  <td><span class="tag tag-gray">原始報告</span></td>
+                  <td class="num-col">1</td>
+                  <td class="num-col">1</td>
+                  <td><span class="tag tag-info">列入</span></td>
+                  <td><span class="tag tag-gray">未校對</span></td>
+                  <td><div class="row-actions" style="justify-content:flex-end"><span class="row-action action" data-open="#reviewVuln">編輯</span></div></td>
+                </tr>
+                <tr>
+                  <td class="cb-cell"><input type="checkbox" class="row-cb"></td>
+                  <td><span class="tag tag-info">資訊</span></td>
+                  <td>Service Fingerprint Information</td>
+                  <td><span class="tag tag-gray">自己填</span></td>
+                  <td class="num-col">7</td>
+                  <td class="num-col">7</td>
+                  <td><span class="tag tag-danger">誤報</span></td>
+                  <td>—</td>
+                  <td><div class="row-actions" style="justify-content:flex-end"><span class="row-action action" data-open="#reviewVuln">編輯</span></div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <button class="page current">1</button><button class="page">2</button><button class="page">3</button>
+            <button class="page"><i class="fa-solid fa-angle-right"></i></button>
+            <button class="page"><i class="fa-solid fa-angles-right"></i></button>
+            <span class="jump">跳至 <span class="mini-input">1 <i class="fa-solid fa-angle-down"></i></span> 頁</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="tab-panel" data-panel-id="report" hidden>
+      <ol class="stepper" style="margin-bottom:var(--space-big)">
+        <li class="step done"><span class="step-dot"><i class="fa-solid fa-check"></i></span><span class="step-label">產生報告草稿</span></li>
+        <li class="step current"><span class="step-dot">2</span><span class="step-label">下載潤飾</span></li>
+        <li class="step"><span class="step-dot">3</span><span class="step-label">上傳最終版</span></li>
+        <li class="step"><span class="step-dot">4</span><span class="step-label">送出客戶</span></li>
+      </ol>
+      <div class="section">
+        <div class="rp-step">① 產生報告草稿 <span class="tag tag-success">已完成</span></div>
+        <dl class="def-list" style="margin-bottom:var(--space-s)">
+          <dt>報表類型</dt><dd>複測報告</dd>
+          <dt>報告樣板</dt><dd>預設範本（依檢測類型）</dd>
+          <dt>Word 樣式</dt><dd>系統預設樣式</dd>
+          <dt>封面格式</dt><dd>報告品牌樣式</dd>
+          <dt>報告日期</dt><dd>2026/09/04</dd>
+        </dl>
+        <div class="row" style="display:flex;gap:var(--space-xs);align-items:center">
+          <button class="btn btn-secondary"><i class="fa-solid fa-file-lines"></i>重新產生報告草稿</button>
+          <button class="btn btn-link">調整設定</button>
+        </div>
+      </div>
+      <div class="section">
+        <div class="rp-step">② 下載潤飾 <span class="tag tag-info">進行中</span></div>
+        <div class="dl-row">
+          <button class="btn btn-secondary"><i class="fa-solid fa-download"></i>Word 2026/09/04 15:35 <span class="tag tag-success" style="margin-left:var(--space-xxs)">最新</span></button>
+          <button class="btn btn-secondary"><i class="fa-solid fa-download"></i>PDF</button>
+          <button class="btn btn-secondary"><i class="fa-solid fa-download"></i>完整弱點清單 <span class="tag tag-gray" style="margin-left:var(--space-xxs)">系統自動</span></button>
+        </div>
+      </div>
+      <div class="section">
+        <div class="rp-step">③ 上傳最終版 <span class="tag tag-gray">待處理</span></div>
+        <button class="btn btn-secondary"><i class="fa-solid fa-upload"></i>上傳最終版</button>
+      </div>
+    </section>
+    <section class="tab-panel" data-panel-id="compare" hidden>
+      <div class="diff-baseline">
+        <label>比較基準</label>
+        <div class="selector" style="min-width:220px"><span>第 1 次 · Nessus · 2026/09/03</span><i class="fa-solid fa-angle-down"></i></div>
+      </div>
+      <div class="kpi-row" style="margin-bottom:var(--space-m)">
+        <div class="kpi">
+          <span class="tip tip-left" data-tip="複掃才出現、基準沒有" style="align-self:flex-start"><span class="kpi-label">新增弱點</span></span>
+          <span class="kpi-num">0</span>
+        </div>
+        <div class="kpi">
+          <span class="tip tip-left" data-tip="基準有、複掃已消失" style="align-self:flex-start"><span class="kpi-label">已修復弱點</span></span>
+          <span class="kpi-num is-success">14</span>
+        </div>
+        <div class="kpi">
+          <span class="tip tip-left" data-tip="兩次都有" style="align-self:flex-start"><span class="kpi-label">仍存在弱點</span></span>
+          <span class="kpi-num is-danger">58</span>
+        </div>
+      </div>
+      <div class="card-title">複測報告建議</div>
+      <p class="help" style="margin-bottom:var(--space-s)">以弱點 port 數計算，僅含兩次都掃到的 7 台主機，跟上方弱點項目數的計算基礎不同。</p>
+      <div class="table" style="margin-bottom:var(--space-m)">
+        <table>
+          <thead>
+            <tr><th>掃描</th><th class="num-col">緊急</th><th class="num-col">高</th><th class="num-col">中</th><th class="num-col">低</th><th class="num-col">資訊</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>初掃</td><td class="num-col">3</td><td class="num-col">3</td><td class="num-col">33</td><td class="num-col">4</td><td class="num-col">391</td></tr>
+            <tr><td>複掃</td><td class="num-col">2</td><td class="num-col">3</td><td class="num-col">26</td><td class="num-col">2</td><td class="num-col">363</td></tr>
+            <tr><td>減少數量</td><td class="num-col">1</td><td class="num-col">0</td><td class="num-col">7</td><td class="num-col">2</td><td class="num-col">28</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <div class="filter-chips">
+            <span class="chip setting" data-field="每頁顯示">每頁顯示：10 筆 <i class="fa-solid fa-sort"></i>
+              <div class="chip-menu"><div class="current">10 筆</div><div>20 筆</div><div>50 筆</div><div>100 筆</div></div>
+            </span>
+            <span class="chip setting" id="diffChip" data-field="變化">變化：全部 <i class="fa-solid fa-sort"></i>
+              <div class="chip-menu"><div class="current">全部</div><div>新增</div><div>已修復</div><div>仍存在</div></div>
+            </span>
+          </div>
+          <span class="count-note" id="diffCount">共 72 筆</span>
+        </div>
+      </div>
+      <div data-view-panel="all" data-view-group="diff">
+        <div class="table cols-fixed">
+          <table>
+            <colgroup><col><col style="width:110px"><col style="width:220px"><col style="width:136px"></colgroup>
+            <thead>
+              <tr>
+                <th>弱點名稱 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入弱點名稱關鍵字"></div></th>
+                <th>嚴重度 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">欄位篩選</div><label><input type="checkbox"><span>緊急</span></label><label><input type="checkbox"><span>高</span></label><label><input type="checkbox"><span>中</span></label><label><input type="checkbox"><span>低</span></label><label><input type="checkbox"><span>資訊</span></label></div></th>
+                <th>受影響資產 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入受影響資產關鍵字"></div></th>
+                <th>變化 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu" style="left:auto;right:var(--table-padding-h)"><div class="hint">欄位篩選</div><label><input type="checkbox"><span>新增</span></label><label><input type="checkbox"><span>已修復</span></label><label><input type="checkbox"><span>仍存在</span></label></div></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Outdated Database Engine Version</td><td><span class="tag tag-critical">緊急</span></td><td>192.0.2.21</td><td><span class="tag tag-success">已修復</span></td></tr>
+              <tr><td>End-of-Support Operating System</td><td><span class="tag tag-critical">緊急</span></td><td>192.0.2.21</td><td><span class="tag tag-danger">仍存在</span></td></tr>
+              <tr><td>Database Listener Misconfiguration</td><td><span class="tag tag-danger">高</span></td><td>192.0.2.21</td><td><span class="tag tag-danger">仍存在</span></td></tr>
+              <tr><td>Weak Cipher Suite Enabled</td><td><span class="tag tag-warning">中</span></td><td>192.0.2.77、192.0.2.52</td><td><span class="tag tag-success">已修復</span></td></tr>
+              <tr><td>Legacy TLS Protocol Enabled</td><td><span class="tag tag-warning">中</span></td><td>192.0.2.63、192.0.2.64</td><td><span class="tag tag-success">已修復</span></td></tr>
+              <tr><td>Untrusted TLS Certificate</td><td><span class="tag tag-warning">中</span></td><td>6 台</td><td><span class="tag tag-danger">仍存在</span></td></tr>
+              <tr><td>Missing HSTS Header</td><td><span class="tag tag-warning">中</span></td><td>192.0.2.77</td><td><span class="tag tag-danger">仍存在</span></td></tr>
+              <tr><td>Weak Key Exchange Parameters</td><td><span class="tag tag-success">低</span></td><td>192.0.2.34</td><td><span class="tag tag-success">已修復</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <button class="page current">1</button><button class="page">2</button><button class="page">3</button><span class="page">…</span><button class="page">10</button>
+          <button class="page"><i class="fa-solid fa-angle-right"></i></button>
+          <button class="page"><i class="fa-solid fa-angles-right"></i></button>
+          <span class="jump">跳至 <span class="mini-input">1 <i class="fa-solid fa-angle-down"></i></span> 頁</span>
+        </div>
+      </div>
+      <div data-view-panel="added" data-view-group="diff" hidden>
+        <div class="table">
+          <table>
+            <thead><tr><th>弱點名稱 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入弱點名稱關鍵字"></div></th><th style="width:120px">嚴重度 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">欄位篩選</div><label><input type="checkbox"><span>緊急</span></label><label><input type="checkbox"><span>高</span></label><label><input type="checkbox"><span>中</span></label><label><input type="checkbox"><span>低</span></label><label><input type="checkbox"><span>資訊</span></label></div></th><th style="width:220px">受影響資產 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu" style="left:auto;right:var(--table-padding-h)"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入受影響資產關鍵字"></div></th></tr></thead>
+            <tbody><tr><td colspan="3"><div class="empty-state"><i class="fa-solid fa-circle-check" style="font-size:24px;color:var(--success-500)"></i><p style="margin-top:var(--space-xs)">沒有新增弱點</p></div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div data-view-panel="fixed" data-view-group="diff" hidden>
+        <div class="table cols-fixed">
+          <table>
+            <colgroup><col><col style="width:110px"><col style="width:220px"><col style="width:136px"></colgroup>
+            <thead>
+              <tr>
+                <th>弱點名稱 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入弱點名稱關鍵字"></div></th>
+                <th>嚴重度 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">欄位篩選</div><label><input type="checkbox"><span>緊急</span></label><label><input type="checkbox"><span>高</span></label><label><input type="checkbox"><span>中</span></label><label><input type="checkbox"><span>低</span></label><label><input type="checkbox"><span>資訊</span></label></div></th>
+                <th>原受影響資產 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入原受影響資產關鍵字"></div></th>
+                <th>複測結果 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu" style="left:auto;right:var(--table-padding-h)"><div class="hint">欄位篩選</div><label><input type="checkbox"><span>已確認修復</span></label><label><input type="checkbox"><span>待複測人員確認</span></label></div></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Outdated Database Engine Version</td><td><span class="tag tag-critical">緊急</span></td><td>192.0.2.21</td><td><span class="tag tag-success">已確認修復</span></td></tr>
+              <tr><td>Weak Cipher Suite Enabled</td><td><span class="tag tag-warning">中</span></td><td>192.0.2.77、192.0.2.52</td><td><span class="tag tag-success">已確認修復</span></td></tr>
+              <tr><td>Legacy TLS Protocol Enabled</td><td><span class="tag tag-warning">中</span></td><td>192.0.2.63、192.0.2.64</td><td><span class="tag tag-gray">待複測人員確認</span></td></tr>
+              <tr><td>Weak Key Exchange Parameters</td><td><span class="tag tag-success">低</span></td><td>192.0.2.34</td><td><span class="tag tag-gray">待複測人員確認</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <button class="page current">1</button><button class="page">2</button>
+          <button class="page"><i class="fa-solid fa-angle-right"></i></button>
+          <span class="jump">跳至 <span class="mini-input">1 <i class="fa-solid fa-angle-down"></i></span> 頁</span>
+        </div>
+      </div>
+      <div data-view-panel="remain" data-view-group="diff" hidden>
+        <div class="table cols-fixed">
+          <table>
+            <colgroup><col><col style="width:110px"><col style="width:220px"><col style="width:136px"></colgroup>
+            <thead>
+              <tr>
+                <th>弱點名稱 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入弱點名稱關鍵字"></div></th>
+                <th>嚴重度 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">欄位篩選</div><label><input type="checkbox"><span>緊急</span></label><label><input type="checkbox"><span>高</span></label><label><input type="checkbox"><span>中</span></label><label><input type="checkbox"><span>低</span></label><label><input type="checkbox"><span>資訊</span></label></div></th>
+                <th>受影響資產 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入受影響資產關鍵字"></div></th>
+                <th>發生位置變化 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu" style="left:auto;right:var(--table-padding-h)"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入發生位置變化關鍵字"></div></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>End-of-Support Operating System</td><td><span class="tag tag-critical">緊急</span></td><td>192.0.2.21</td><td>1 → 1</td></tr>
+              <tr><td>Database Listener Misconfiguration</td><td><span class="tag tag-danger">高</span></td><td>192.0.2.21</td><td>1 → 1</td></tr>
+              <tr><td>Untrusted TLS Certificate</td><td><span class="tag tag-warning">中</span></td><td>6 台</td><td>11 → <span style="color:var(--tag-green-text)">7</span></td></tr>
+              <tr><td>Missing HSTS Header</td><td><span class="tag tag-warning">中</span></td><td>192.0.2.77</td><td>1 → 1</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <button class="page current">1</button><button class="page">2</button><button class="page">3</button>
+          <button class="page"><i class="fa-solid fa-angle-right"></i></button>
+          <button class="page"><i class="fa-solid fa-angles-right"></i></button>
+          <span class="jump">跳至 <span class="mini-input">1 <i class="fa-solid fa-angle-down"></i></span> 頁</span>
+        </div>
+      </div>
+    </section>
+    <div class="sheet-footer">
+      <a class="btn btn-secondary" href="scan-jobs.html"><i class="fa-solid fa-arrow-left"></i>返回清單</a>
+      <div class="right" style="align-items:center">
+        <button class="btn btn-danger" data-open="#delScan"><i class="fa-solid fa-trash"></i>刪除</button>
+        <div class="tab-panel compare-action" data-panel-id="compare" hidden>
+          <button class="btn btn-primary"><i class="fa-solid fa-clipboard-check"></i>完成複測驗證</button>
+        </div>
+        <div class="tab-panel submit-client" data-panel-id="report" hidden>
+          <span class="help">需先上傳最終版才可送出</span>
+          <button class="btn btn-primary" disabled>送出客戶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<div class="overlay" id="reviewVuln">
+  <div class="modal modal-wide">
+    <div class="modal-header" style="display:flex;align-items:center;gap:var(--space-s)">
+      <span class="tag tag-m tag-critical">緊急</span>
+      Outdated Database Engine Version
+    </div>
+    <div class="modal-body">
+      <div class="fp-row" style="display:flex; align-items:center; gap:var(--space-s)">
+        <span style="font:var(--weight-semibold) var(--text-caption); color:var(--text-color)">標記</span>
+        <div class="choice-group" id="fpToggle" role="radiogroup" aria-label="標記">
+          <label class="radio-row"><input type="radio" name="fp" data-fp="normal" checked> 列入</label>
+          <label class="radio-row"><input type="radio" name="fp" data-fp="fp"> 誤報</label>
+          <label class="radio-row"><input type="radio" name="fp" data-fp="ignore"> 忽略</label>
+        </div>
+      </div>
+      <div class="review-grid col-split">
+        <div>
+          <h4>本次檢測結果</h4>
+          <dl class="def-list is-stacked">
+            <dt>外掛編號</dt><dd>900101</dd>
+            <dt>風險分數</dt><dd>10</dd>
+            <dt>影響主機與 Port（此弱點全部）1 台 · 1 個發生位置</dt><dd>192.0.2.21 : 5432 / tcp</dd>
+            <dt>原始報告</dt><dd><span class="tag tag-gray">Critical</span> <span class="tag tag-gray">CVSS V2</span></dd>
+            <dt>摘要</dt><dd>Sample finding: the database engine is past its support date.</dd>
+            <dt>弱點說明</dt><dd>This is sample content for demonstration. The database engine shown here no longer receives security updates.</dd>
+            <dt>弱點影響</dt><dd style="font-style:italic;color:var(--text-disable)">原廠未提供</dd>
+            <dt>修補建議</dt><dd>Plan an upgrade to a supported release.</dd>
+          </dl>
+        </div>
+        <div class="kb-col" id="kbCol">
+          <h4>知識庫條目 <a class="btn btn-link" href="kb-editor.html" style="margin-left:auto">編輯知識庫 <i class="fa-solid fa-angle-right"></i></a></h4>
+          <div class="kb-off-note" id="kbOffNote" hidden></div>
+          <div class="field" style="margin-bottom:var(--space-s)">
+            <label>語系</label>
+            <div class="selector" id="kbLangSelector" style="width:100%">
+              <span>繁中</span>
+              <i class="fa-solid fa-angle-down"></i>
+              <div class="dropdown">
+                <div class="dropdown-option current">繁中</div>
+                <div class="dropdown-option">英文</div>
+                <div class="dropdown-option">日文</div>
+              </div>
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:var(--space-xs)">
+            <label>載入版本</label>
+            <div class="selector" id="kbVerSelector" style="width:100%">
+              <span style="display:flex; align-items:center; gap:var(--space-xxs)">V3
+                <span class="tag tag-gray" style="padding:0 var(--space-xxs)">標準範本</span>
+                <span class="tag tag-gray" style="padding:0 var(--space-xxs)">已核可</span>
+              </span>
+              <i class="fa-solid fa-angle-down"></i>
+              <div class="dropdown">
+                <div class="dropdown-option current" data-ver="V3" data-langs="繁中">V3
+                  <span class="tag tag-gray" style="padding:0 var(--space-xxs)">標準範本</span>
+                  <span class="tag tag-gray" style="padding:0 var(--space-xxs)">已核可</span></div>
+                <div class="dropdown-option" data-ver="V2" data-langs="繁中">V2
+                  <span class="tag tag-gray" style="padding:0 var(--space-xxs)">審閱版</span></div>
+                <div class="dropdown-option" data-ver="V1" data-langs="繁中,英文">V1</div>
+                <div class="dropdown-option" data-ver="none">不載入版本（自己填寫）</div>
+              </div>
+            </div>
+          </div>
+          <div class="kb-mode" id="kbMode"></div>
+          <div class="field" style="margin-bottom:var(--space-xs)">
+            <label>弱點說明<span class="kb-ver-label"></span></label>
+            <textarea class="input kb-field" rows="3" data-kb="desc"></textarea>
+          </div>
+          <div class="field" style="margin-bottom:var(--space-xs)">
+            <label>弱點影響<span class="kb-ver-label"></span></label>
+            <textarea class="input kb-field" rows="3" data-kb="impact"></textarea>
+          </div>
+          <div class="field" style="margin-bottom:var(--space-xs)">
+            <label>建議修補方式<span class="kb-ver-label"></span></label>
+            <textarea class="input kb-field" rows="4" data-kb="fix"></textarea>
+          </div>
+          <div class="card" style="margin-top:var(--space-s)">
+            <div class="card-title">校對要填的欄位</div>
+            <div class="field" style="margin-bottom:var(--space-s)">
+              <label>資料庫名稱 <span class="req">*</span></label>
+              <input class="input" placeholder="任意文字，例如 SMBv1" value="示範資料庫（應用主機）">
+            </div>
+            <div class="field">
+              <label>資料庫版本</label>
+              <textarea class="input" rows="2" placeholder="任意文字，可多筆，一行一筆">9.4.0</textarea>
+            </div>
+          </div>
+          <div class="field" style="margin-top:var(--space-xs)">
+            <label>代入值對照</label>
+            <dl class="def-list cols-2">
+            <dt>{host}</dt><dd>192.0.2.21</dd>
+            <dt>{plugin_id}</dt><dd>900101</dd>
+            <dt>{port}</dt><dd>5432</dd>
+            <dt>{severity}</dt><dd>緊急</dd>
+            <dt>{host_port}</dt><dd>192.0.2.21:5432</dd>
+            <dt>{cvss}</dt><dd>10.00</dd>
+            <dt>{cve}</dt><dd>—</dd>
+            <dt>{scanner}</dt><dd>Nessus</dd>
+          </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-text" id="kbUnreviewBtn" data-close style="margin-right:auto" hidden>改回未校對</button>
+      <button class="btn btn-secondary" data-close data-kb-cancel>取消</button>
+      <span class="tip tip-right tip-if-disabled" id="kbDraftTip" data-tip="請先設定儲存版本方式：覆蓋現有版本、另存新版本或恢復預設">
+        <button class="btn btn-secondary" id="kbDraftBtn" data-close>儲存版本</button>
+      </span>
+      <span class="tip tip-right tip-if-disabled" id="kbDoneTip" data-tip="請先設定儲存版本方式：覆蓋現有版本、另存新版本或恢復預設">
+        <button class="btn btn-primary" id="kbDoneBtn" data-close>儲存校對</button>
+      </span>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="kbConfirmReset">
+  <div class="modal" style="width:440px">
+    <div class="modal-body">
+      <p style="font:var(--weight-semibold) var(--text-body);color:var(--tag-red-text)">確定要恢復預設嗎？</p>
+      <p class="help">你修改過的內容會全部捨棄，變回 <span data-kb-ver>V3</span> 原本的內容，無法復原。</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" data-close>取消</button>
+      <button class="btn btn-danger" data-close data-kb-confirm="reset">恢復預設</button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="kbConfirmOverwrite">
+  <div class="modal" style="width:440px">
+    <div class="modal-body">
+      <p style="font:var(--weight-semibold) var(--text-body);color:var(--tag-red-text)">確定要覆蓋 <span data-kb-ver>V3</span> 嗎？</p>
+      <p class="help">儲存時，知識庫的 <span data-kb-ver>V3</span> 會被你修改後的內容取代，之後所有用到這個版本的地方都會變成新內容。</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" data-close>取消</button>
+      <button class="btn btn-danger" data-close data-kb-confirm="overwrite">覆蓋現有版本</button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="kbConfirmDiscard">
+  <div class="modal" style="width:440px">
+    <div class="modal-body">
+      <p style="font:var(--weight-semibold) var(--text-body);color:var(--tag-red-text)">確定要放棄這些修改嗎？</p>
+      <p class="help">還沒儲存，離開後這次修改的內容不會保留。</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" data-close>繼續編輯</button>
+      <button class="btn btn-danger" data-kb-discard>放棄修改</button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="delScan">
+  <div class="modal" style="width:440px">
+    <div class="modal-body">
+      <p style="font:var(--weight-semibold) var(--text-body);color:var(--tag-red-text)">確定要刪除這個掃描作業嗎？</p>
+      <p class="help">刪除後，這次掃描的弱點校對與已產生的報告草稿都會一併移除，無法復原。</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" data-close>取消</button>
+      <button class="btn btn-danger" data-close>刪除</button>
+    </div>
+  </div>
+</div>
+<script src="scan-shell.js"></script>
+<script src="../assets/kit.js"></script>
+<script>var KB_VERSIONS={V3:{tags:["標準範本","已核可"],desc:"因版本已不受支援，原廠不再發布安全修補，系統長期暴露於已知漏洞風險。",impact:"攻擊者可利用已公開但未修補的漏洞取得資料庫存取權，導致資料外洩或服務中斷。",fix:"{資料庫名稱} 建議評估升級至目前支援的資料庫版本。"},V2:{tags:["審閱版"],desc:"資料庫版本已終止支援，原廠不再提供安全更新。",impact:"可能遭利用已知漏洞入侵，影響資料庫機密性與可用性。",fix:"請升級 {資料庫名稱} 至原廠仍提供支援的版本。"},V1:{tags:[],desc:"此版本的資料庫已停止支援。",impact:"存在未修補的安全風險。",fix:"請升級至受支援的版本。"}};var KB_LANGS={"繁中":["V3","V2","V1"],"英文":["V1"],"日文":[]};var kbState={ver:"V3",choice:null,lang:"繁中",noVersion:false,blankSave:"once"};var kbFpState="normal";var kbFields=document.querySelectorAll(".kb-field");var kbModeEl=document.getElementById("kbMode");var kbDoneBtn=document.getElementById("kbDoneBtn");var kbDraftBtn=document.getElementById("kbDraftBtn");var kbUnreviewBtn=document.getElementById("kbUnreviewBtn");var kbReviewed=false;var kbRow=null;function kbRowCells(){return kbRow?{mark:kbRow.children[kbRow.children.length-3],review:kbRow.children[kbRow.children.length-2]}:null}var kbDraftTip=document.getElementById("kbDraftTip");var kbDoneTip=document.getElementById("kbDoneTip");function kbRequiredMissing(){var missing=[];document.querySelectorAll("#kbCol .field").forEach(function(f){if(!f.querySelector("label .req"))return;var inp=f.querySelector(".input");if(inp&&!inp.value.trim())missing.push(f.querySelector("label").textContent.replace("*","").trim())});return missing}var kbTagHtml=function(t){return'<span class="tag tag-gray" style="padding:0 var(--space-xxs)">'+t+"</span>"};function kbIsDirty(){if(kbState.ver==="none")return false;return Array.prototype.some.call(kbFields,function(f){return f.value!==KB_VERSIONS[kbState.ver][f.dataset.kb]})}function kbHasUnsavedWork(){if(kbState.ver==="none"){return Array.prototype.some.call(kbFields,function(f){return f.value.trim()!==""})}return kbIsDirty()}function kbRender(){var blank=kbState.ver==="none";var dirty=kbIsDirty();var saveas=dirty&&kbState.choice==="saveas";var verLabel=blank?"":"（"+(saveas?"新版本":kbState.ver)+"）";document.querySelector("#kbVerSelector > span").innerHTML=kbState.noVersion?kbState.lang+" 尚無版本":blank?"不載入版本（自己填寫）":saveas?"新版本":kbState.ver+KB_VERSIONS[kbState.ver].tags.map(kbTagHtml).join("");document.querySelectorAll(".kb-ver-label").forEach(function(el){el.textContent=verLabel});kbFields.forEach(function(f){f.placeholder=blank?"自己填寫":""});var html;if(blank){if(kbState.noVersion){html='<div class="kb-mode-text"><i class="fa-solid fa-circle-info"></i>'+kbState.lang+" 尚無知識庫版本，可直接填寫（僅用於這次）或到「編輯知識庫」新增</div>"}else{var bOpts=[["once","只用這次"],["saveas","另存新版本"]];html='<div class="kb-mode-text"><i class="fa-solid fa-pen"></i>自己填寫</div><div class="choice-group" role="radiogroup" aria-label="儲存方式">'+bOpts.map(function(o){return'<label class="radio-row"><input type="radio" name="kbBlankSave" data-kb-blank="'+o[0]+'"'+(kbState.blankSave===o[0]?" checked":"")+"> "+o[1]+"</label>"}).join("")+"</div>"}}else if(!dirty){html='<div class="kb-mode-text">內容為 '+kbState.ver+" 知識庫原文，修改後需選擇處理方式</div>"}else{var opts=[["reset","恢復預設"],["overwrite","覆蓋現有版本"],["saveas","另存新版本"]];html=(kbState.choice?"":'<div class="kb-mode-text is-pending"><i class="fa-solid fa-pen"></i>你修改了 '+kbState.ver+" 的內容，請選擇處理方式（選完才能儲存）</div>")+'<div class="choice-group" role="radiogroup" aria-label="處理方式">'+opts.map(function(o){return'<label class="radio-row"><input type="radio" name="kbChoice" data-kb-choice="'+o[0]+'"'+(kbState.choice===o[0]?" checked":"")+"> "+o[1]+"</label>"}).join("")+"</div>"}var off=kbFpState!=="normal";kbModeEl.innerHTML=off?"":html;var needsChoice=!off&&dirty&&!kbState.choice;var missing=off?[]:kbRequiredMissing();kbDraftTip.hidden=off;kbUnreviewBtn.hidden=off||!kbReviewed;kbDraftBtn.disabled=needsChoice;kbDoneBtn.textContent=off?"儲存":"儲存校對";kbDoneBtn.disabled=needsChoice||missing.length>0;kbDoneTip.dataset.tip=needsChoice?"請先設定儲存版本方式：覆蓋現有版本、另存新版本或恢復預設":"請先填寫必填欄位："+missing.join("、")}function kbLoadText(){kbFields.forEach(function(f){f.value=kbState.ver==="none"?"":KB_VERSIONS[kbState.ver][f.dataset.kb]})}function kbSetVersion(ver){kbState.ver=ver;kbState.choice=null;if(ver==="none")kbState.blankSave="once";kbLoadText();kbRender()}function kbApplyLang(lang){kbState.lang=lang;var avail=KB_LANGS[lang]||[];document.querySelectorAll("#kbVerSelector .dropdown-option[data-ver]").forEach(function(o){if(o.dataset.ver==="none")return;o.hidden=avail.indexOf(o.dataset.ver)===-1});kbState.noVersion=avail.length===0;kbSetVersion(kbState.noVersion?"none":avail[0])}function kbRenderFp(){document.querySelectorAll("#fpToggle [data-fp]").forEach(function(r){r.checked=r.dataset.fp===kbFpState});var off=kbFpState!=="normal";var col=document.getElementById("kbCol");col.querySelectorAll(".selector").forEach(function(el){el.classList.toggle("is-disabled",off)});col.querySelectorAll("textarea, input").forEach(function(el){el.disabled=off});var note=document.getElementById("kbOffNote");note.hidden=!off;note.textContent=off?"已標記為"+(kbFpState==="fp"?"誤報":"忽略")+"，不會出現在報告中，不需填寫":"";kbRender()}document.querySelectorAll("#kbCol .field").forEach(function(f){if(f.querySelector("label .req")&&f.querySelector(".input"))f.querySelector(".input").addEventListener("input",kbRender)});kbDoneBtn.addEventListener("click",function(){var rc=kbRowCells();if(!rc)return;if(kbFpState==="normal"){rc.mark.innerHTML='<span class="tag tag-info">列入</span>';rc.review.innerHTML='<span class="tag tag-success">已校對</span>'}else{rc.mark.innerHTML=kbFpState==="fp"?'<span class="tag tag-danger">誤報</span>':'<span class="tag tag-gray">忽略</span>';rc.review.textContent="—"}});kbUnreviewBtn.addEventListener("click",function(){var rc=kbRowCells();if(rc)rc.review.innerHTML='<span class="tag tag-gray">未校對</span>'});kbFields.forEach(function(f){f.addEventListener("input",function(){if(!kbIsDirty())kbState.choice=null;kbRender()})});document.getElementById("fpToggle").addEventListener("change",function(e){var r=e.target.closest("[data-fp]");if(r){kbFpState=r.dataset.fp;kbRenderFp()}});document.addEventListener("click",function(e){var cancel=e.target.closest("#reviewVuln [data-kb-cancel]");var backdrop=e.target.id==="reviewVuln";if(!cancel&&!backdrop)return;if(!kbHasUnsavedWork())return;e.stopPropagation();e.preventDefault();document.getElementById("kbConfirmDiscard").classList.add("open")},true);document.addEventListener("click",function(e){if(e.target.closest("[data-kb-discard]")){document.getElementById("kbConfirmDiscard").classList.remove("open");document.getElementById("reviewVuln").classList.remove("open");return}var opt=e.target.closest("#kbVerSelector .dropdown-option");if(opt){kbSetVersion(opt.dataset.ver);return}var langOpt=e.target.closest("#kbLangSelector .dropdown-option");if(langOpt){kbApplyLang(langOpt.textContent.trim());return}var ch=e.target.closest("[data-kb-choice]");if(ch){var c=ch.dataset.kbChoice;if(c==="reset"||c==="overwrite"&&kbState.choice!=="overwrite"){document.querySelectorAll("[data-kb-ver]").forEach(function(el){el.textContent=kbState.ver});document.getElementById(c==="reset"?"kbConfirmReset":"kbConfirmOverwrite").classList.add("open");e.preventDefault();return}kbState.choice=c;kbRender();return}var bch=e.target.closest("[data-kb-blank]");if(bch){kbState.blankSave=bch.dataset.kbBlank;kbRender();return}var ok=e.target.closest("[data-kb-confirm]");if(ok){if(ok.dataset.kbConfirm==="reset"){kbState.choice=null;kbLoadText()}else kbState.choice="overwrite";kbRender();return}if(e.target.closest('[data-open="#reviewVuln"]')){kbRow=e.target.closest("tr");var rc=kbRowCells();kbReviewed=!!rc&&rc.review.textContent.trim()==="已校對";var langSel=document.getElementById("kbLangSelector");langSel.querySelectorAll(".dropdown-option").forEach(function(o){o.classList.toggle("current",o.textContent.trim()==="繁中")});langSel.querySelector(":scope > span").textContent="繁中";kbApplyLang("繁中");kbFpState="normal";kbRenderFp()}});kbApplyLang("繁中");kbRenderFp();if(document.body.dataset.scanType==="initial"){var compareTab=document.querySelector('.page-tab[data-panel="compare"]');if(compareTab)compareTab.style.display="none"}var initTab=document.querySelector('.page-tab[data-panel="'+location.hash.slice(1)+'"]');if(initTab)initTab.click();kbBulkSetup('[data-view-panel="by-host"] .table',"bulkBarHost");kbBulkSetup('[data-view-panel="by-vuln"] .table',"bulkBarVuln");var DIFF_PANELS={"全部":"all","新增":"added","已修復":"fixed","仍存在":"remain"};var DIFF_COUNTS={"全部":72,"新增":0,"已修復":14,"仍存在":58};document.getElementById("diffChip").addEventListener("click",function(e){var opt=e.target.closest(".chip-menu div");if(!opt)return;document.getElementById("diffCount").textContent="共 "+DIFF_COUNTS[opt.textContent.trim()]+" 筆";document.querySelectorAll('[data-view-group="diff"][data-view-panel]').forEach(function(p){p.hidden=p.dataset.viewPanel!==DIFF_PANELS[opt.textContent.trim()]})});</script>
+</body>
+</html>

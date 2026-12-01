@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VulnEye｜知識庫條目</title>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/kit.css">
+<script src="https://kit.fontawesome.com/ad292225f2.js" crossorigin="anonymous"></script>
+<style>.kb-head{font:var(--weight-semibold) var(--text-subheading);margin-bottom:var(--space-m)}.review-note{display:block;margin-top:var(--space-xxs);font:var(--weight-regular) var(--text-caption2);color:var(--text-disable)}.ver-cell{display:inline-flex;align-items:center;gap:var(--space-xxs);flex-wrap:wrap;max-width:220px;padding:var(--space-xxs) var(--space-s);border-radius:var(--radius-btn);border:1px solid var(--border-default);font:var(--weight-semibold) var(--text-caption2);color:var(--text-color);cursor:pointer}.ver-cell .ver-cell-label{white-space:nowrap}.ver-cell .ver-cell-nick{padding:0 var(--space-xxs)}.ver-cell:hover{border-color:var(--btn-hover);color:var(--btn-hover)}.ver-cell.viewing{border-color:var(--btn-hover);background:var(--bg-actived);color:var(--btn-hover)}.ver-cell.add{border-style:dashed;color:var(--text-disable)}.ver-cell.add:hover{border-color:var(--btn-hover);color:var(--btn-hover)}.ver-cell .ver-tag-default{display:none}.ver-cell.is-default .ver-tag-default{display:inline-flex}.ver-cell :is(.icon-star,.icon-trash){font-size:12px;color:var(--text-disable)}.ver-cell .icon-star:hover{color:var(--btn-default)}.ver-cell .icon-trash:hover{color:var(--tag-red-text)}.ver-cell.is-default :is(.icon-star,.icon-trash){display:none}.prose-grid{display:grid;grid-template-columns:1fr;gap:var(--space-m);margin-bottom:var(--space-m)}.table td :is(.input,.selector){min-width:0}</style>
+</head>
+<body data-page="kb-editor" data-crumb-last="Reflected Cross-Site Scripting">
+<main class="content" hidden>
+  <div class="sheet">
+    <h1 class="kb-head">Reflected Cross-Site Scripting</h1>
+    <div class="page-tabs">
+      <button class="page-tab active" data-panel="info">詳細資料</button>
+      <button class="page-tab" data-panel="content">弱點內容</button>
+      <button class="page-tab" data-panel="cat">分類</button>
+      <button class="page-tab" data-panel="notes">註記</button>
+    </div>
+    <section class="tab-panel" data-panel-id="info">
+      <dl class="def-list">
+        <dt>掃描工具</dt><dd>Acunetix</dd>
+        <dt>原始識別碼</dt><dd>Reflected Cross-Site Scripting</dd>
+        <dt>CVSS</dt><dd>—</dd>
+        <dt>風險等級</dt><dd><span class="tag tag-info">資訊</span> <span class="tag tag-gray">來自掃描報告</span></dd>
+        <dt>審閱狀態</dt>
+        <dd>
+          <span class="tag tag-gray">待確認</span>
+          <span class="review-note">目前內容是掃描報告的原廠原文（英文），尚未改寫成要交付的中文說法。</span>
+        </dd>
+        <dt>最後修訂</dt><dd>王小華 · 2026/09/04 16:01</dd>
+      </dl>
+    </section>
+    <section class="tab-panel" data-panel-id="content" hidden>
+      <div class="section">
+        <div class="section-title">不隨版本</div>
+        <form class="form-ll">
+          <div class="ff">
+            <label>風險名稱 <span class="req">*</span></label>
+            <div class="ff-control">
+              <input class="input" value="Reflected Cross-Site Scripting">
+            </div>
+          </div>
+          <div class="ff">
+            <label>摘要</label>
+            <div class="ff-control">
+              <textarea class="input" rows="2" placeholder="一句話說明這是什麼問題，例：可能洩漏內部 IP 位址。"></textarea>
+              <p class="help">用在滲透測試報告的目錄與摘要列</p>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="section">
+        <div class="section-title">語言與版本</div>
+        <div class="table cols-fixed scroll-x">
+          <table>
+            <colgroup><col style="width:56px"><col style="width:180px"><col style="width:180px"><col style="width:180px"><col style="width:88px"></colgroup>
+            <thead>
+              <tr>
+                <th class="sticky-l">版本</th>
+                <th>繁中</th>
+                <th>英文</th>
+                <th>日文</th>
+                <th class="sticky-r"><span class="row-action action"><i class="fa-solid fa-plus"></i> 新增語言</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="sticky-l">V1</td>
+                <td><span class="ver-cell" data-lang="繁中" data-ver="V1" data-modified="2026/08/20 10:00" data-editor="王小華"><span class="ver-cell-label">V1</span><span class="ver-tag-default tag tag-success" style="padding:0 var(--space-xxs)">預設</span><i class="fa-solid fa-star icon-star" data-act="default" title="設為預設"></i><i class="fa-solid fa-trash icon-trash" data-act="delete" title="刪除"></i></span></td>
+                <td><span class="ver-cell" data-lang="英文" data-ver="V1" data-modified="2026/08/21 09:15" data-editor="Alex Demo"><span class="ver-cell-label">V1</span><span class="ver-tag-default tag tag-success" style="padding:0 var(--space-xxs)">預設</span><i class="fa-solid fa-star icon-star" data-act="default" title="設為預設"></i><i class="fa-solid fa-trash icon-trash" data-act="delete" title="刪除"></i></span></td>
+                <td><span class="ver-cell" data-lang="日文" data-ver="V1" data-modified="2026/08/22 11:40" data-editor="山田花子"><span class="ver-cell-label">V1</span><span class="ver-tag-default tag tag-success" style="padding:0 var(--space-xxs)">預設</span><i class="fa-solid fa-star icon-star" data-act="default" title="設為預設"></i><i class="fa-solid fa-trash icon-trash" data-act="delete" title="刪除"></i></span></td>
+                <td class="sticky-r">—</td>
+              </tr>
+              <tr>
+                <td class="sticky-l">V2</td>
+                <td><span class="ver-cell" data-lang="繁中" data-ver="V2" data-nickname="審閱版" data-modified="2026/08/28 14:30" data-editor="王小華"><span class="ver-cell-label">V2</span><span class="ver-tag-default tag tag-success" style="padding:0 var(--space-xxs)">預設</span><i class="fa-solid fa-star icon-star" data-act="default" title="設為預設"></i><i class="fa-solid fa-trash icon-trash" data-act="delete" title="刪除"></i></span></td>
+                <td><span class="ver-cell add"><i class="fa-solid fa-plus"></i>新增版本</span></td>
+                <td><span class="ver-cell" data-lang="日文" data-ver="V2" data-nickname="正式版" data-modified="2026/08/30 17:05" data-editor="山田花子"><span class="ver-cell-label">V2</span><span class="ver-tag-default tag tag-success" style="padding:0 var(--space-xxs)">預設</span><i class="fa-solid fa-star icon-star" data-act="default" title="設為預設"></i><i class="fa-solid fa-trash icon-trash" data-act="delete" title="刪除"></i></span></td>
+                <td class="sticky-r">—</td>
+              </tr>
+              <tr>
+                <td class="sticky-l">V3</td>
+                <td><span class="ver-cell is-default viewing" data-lang="繁中" data-ver="V3" data-nickname="標準範本,已核可" data-modified="2026/09/04 16:01" data-editor="王小華"><span class="ver-cell-label">V3</span><span class="ver-tag-default tag tag-success" style="padding:0 var(--space-xxs)">預設</span><i class="fa-solid fa-star icon-star" data-act="default" title="設為預設"></i><i class="fa-solid fa-trash icon-trash" data-act="delete" title="刪除"></i></span></td>
+                <td>—</td>
+                <td><span class="ver-cell add"><i class="fa-solid fa-plus"></i>新增版本</span></td>
+                <td class="sticky-r">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="section-sub" style="margin-top:var(--space-m)">基本資料</div>
+        <dl class="def-list" id="verBasicInfo">
+          <dt>目前版本</dt><dd id="verBasicInfo-current">繁中 · V3</dd>
+          <dt>最後修訂</dt><dd id="verBasicInfo-modified">2026/09/04 16:01</dd>
+          <dt>最後編輯者</dt><dd id="verBasicInfo-editor">王小華</dd>
+        </dl>
+      </div>
+      <div class="col-split main-side">
+        <div class="prose-grid" style="margin-bottom:0">
+          <div class="field">
+            <label>版本簡稱</label>
+            <div class="tag-field" id="verNicknameField">
+              <input placeholder="輸入後按 Enter 新增標籤">
+            </div>
+          </div>
+          <div class="field">
+            <label>弱點說明</label>
+            <textarea class="input" rows="6" placeholder="這個弱點是什麼、為什麼會發生"></textarea>
+          </div>
+          <div class="field">
+            <label>建議修補方式</label>
+            <textarea class="input" rows="6" placeholder="怎麼修，可用 {代號} 帶入校對時填的值">您應該過濾使用者輸入的內容。</textarea>
+          </div>
+          <div class="field">
+            <label>弱點影響</label>
+            <textarea class="input" rows="3" placeholder="被利用後會造成什麼"></textarea>
+          </div>
+        </div>
+        <div>
+          <div class="section-sub">可用變數</div>
+          <dl class="def-list">
+            <dt>掃描主機 IP</dt><dd class="token-list"><span class="token">{host}</span></dd>
+            <dt>外掛編號</dt><dd class="token-list"><span class="token">{plugin_id}</span></dd>
+            <dt>連接埠</dt><dd class="token-list"><span class="token">{port}</span></dd>
+            <dt>弱點名稱</dt><dd class="token-list"><span class="token">{vuln_title}</span></dd>
+            <dt>IP:Port</dt><dd class="token-list"><span class="token">{host_port}</span></dd>
+            <dt>嚴重程度</dt><dd class="token-list"><span class="token">{severity}</span></dd>
+            <dt>所有受影響主機</dt><dd class="token-list"><span class="token">{hosts}</span></dd>
+            <dt>CVSS 分數</dt><dd class="token-list"><span class="token">{cvss}</span></dd>
+            <dt>受影響主機數</dt><dd class="token-list"><span class="token">{host_count}</span></dd>
+            <dt>CVE 編號</dt><dd class="token-list"><span class="token">{cve}</span></dd>
+            <dt>發生位置數</dt><dd class="token-list"><span class="token">{occurrence_count}</span></dd>
+            <dt>掃描工具</dt><dd class="token-list"><span class="token">{scanner}</span></dd>
+          </dl>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-sub">校對時要填的欄位</div>
+        <div class="table cols-fixed">
+          <table>
+            <colgroup><col style="width:180px"><col><col style="width:150px"><col style="width:80px"><col style="width:92px"><col style="width:72px"></colgroup>
+            <thead>
+              <tr>
+                <th>代號 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入代號關鍵字"></div></th><th>顯示名稱 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入顯示名稱關鍵字"></div></th><th>型別 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">欄位篩選</div><label><input type="checkbox"><span>自由填寫</span></label></div></th>
+                <th class="num-col">必填 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">欄位篩選</div><label><input type="checkbox"><span>是</span></label><label><input type="checkbox"><span>否</span></label></div></th><th class="num-col">可多筆 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">欄位篩選</div><label><input type="checkbox"><span>是</span></label><label><input type="checkbox"><span>否</span></label></div></th>
+                <th style="text-align:right">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>affected_param</td><td>受影響參數</td><td>自由填寫</td>
+                <td class="num-col">是</td><td class="num-col">—</td>
+                <td><div class="row-actions" style="justify-content:flex-end"><span class="row-action danger">刪除</span></div></td>
+              </tr>
+              <tr>
+                <td>payload</td><td>測試 payload</td><td>自由填寫</td>
+                <td class="num-col">—</td><td class="num-col">是</td>
+                <td><div class="row-actions" style="justify-content:flex-end"><span class="row-action danger">刪除</span></div></td>
+              </tr>
+              <tr>
+                <td><input class="input input-sm" placeholder="例 service_name"></td>
+                <td><input class="input input-sm" placeholder="給校對者看的名稱"></td>
+                <td><div class="selector input-sm"><span>自由填寫</span><i class="fa-solid fa-angle-down"></i></div></td>
+                <td class="num-col"><input type="checkbox"></td>
+                <td class="num-col"><input type="checkbox"></td>
+                <td style="text-align:right"><span class="row-action action">新增</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <section class="tab-panel" data-panel-id="cat" hidden>
+      <div class="wip"><i class="fa-solid fa-tags"></i><p>「分類」示範版未開放</p></div>
+    </section>
+    <section class="tab-panel" data-panel-id="notes" hidden>
+      <div class="wip"><i class="fa-solid fa-comment-dots"></i><p>「註記」示範版未開放</p></div>
+    </section>
+    <div class="sheet-footer">
+      <a class="btn btn-secondary" href="kb-list.html"><i class="fa-solid fa-arrow-left"></i>返回清單</a>
+      <div class="right">
+        <button class="btn btn-secondary"><i class="fa-solid fa-check"></i>標示為已確認</button>
+        <button class="btn btn-secondary">另存新版</button>
+        <button class="btn btn-primary">儲存</button>
+      </div>
+    </div>
+  </div>
+</main>
+<div class="overlay" id="delVersion">
+  <div class="modal" style="width:440px">
+    <div class="modal-body">
+      <p style="font:var(--weight-semibold) var(--text-body);color:var(--tag-red-text)">確定要刪除「<span id="verDelName"></span>」嗎？</p>
+      <p class="help">刪除後，這個版本的內容會一併移除，無法復原。</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" data-close>取消</button>
+      <button class="btn btn-danger" data-close id="verDelConfirm">刪除</button>
+    </div>
+  </div>
+</div>
+<script src="scan-shell.js"></script>
+<script src="../assets/kit.js"></script>
+<script>(function(){var table=document.querySelector("#verBasicInfo").closest(".section").querySelector("table");var nickField=document.getElementById("verNicknameField");var nickInput=nickField.querySelector("input");var pendingDel=null;document.getElementById("verDelConfirm").addEventListener("click",function(){if(pendingDel)pendingDel.closest("td").innerHTML='<span class="ver-cell add"><i class="fa-solid fa-plus"></i>新增版本</span>';pendingDel=null});function getNicknames(cell){return(cell.dataset.nickname||"").split(",").map(function(s){return s.trim()}).filter(Boolean)}function renderCellLabel(cell){var label=cell.querySelector(".ver-cell-label");if(label)label.textContent=cell.dataset.ver;cell.querySelectorAll(".ver-cell-nick").forEach(function(t){t.remove()});var anchor=label;getNicknames(cell).forEach(function(name){var tag=document.createElement("span");tag.className="tag tag-gray ver-cell-nick";tag.textContent=name;anchor.insertAdjacentElement("afterend",tag);anchor=tag})}function renderNicknameField(cell){nickField.querySelectorAll(".tag").forEach(function(t){t.remove()});getNicknames(cell).forEach(function(name){var tag=document.createElement("span");tag.className="tag tag-gray";tag.innerHTML=name+' <i class="fa-solid fa-circle-xmark" data-remove></i>';nickField.insertBefore(tag,nickInput)})}function setNicknames(cell,names){cell.dataset.nickname=names.join(",");renderCellLabel(cell);if(cell.classList.contains("viewing")){document.getElementById("verBasicInfo-current").textContent=cell.dataset.lang+" · "+cell.dataset.ver+(names.length?" "+names.join("、"):"")}}function setViewing(cell){table.querySelectorAll(".ver-cell.viewing").forEach(function(c){c.classList.remove("viewing")});cell.classList.add("viewing");document.getElementById("verBasicInfo-current").textContent=cell.dataset.lang+" · "+cell.dataset.ver+(cell.dataset.nickname?" "+getNicknames(cell).join("、"):"");document.getElementById("verBasicInfo-modified").textContent=cell.dataset.modified;document.getElementById("verBasicInfo-editor").textContent=cell.dataset.editor;renderNicknameField(cell)}function setDefault(cell){var lang=cell.dataset.lang;table.querySelectorAll('.ver-cell[data-lang="'+lang+'"]').forEach(function(c){c.classList.remove("is-default")});cell.classList.add("is-default")}table.querySelectorAll(".ver-cell:not(.add)").forEach(function(cell){cell.addEventListener("click",function(e){var icon=e.target.closest("[data-act]");if(icon){e.stopPropagation();if(icon.dataset.act==="default")setDefault(cell);if(icon.dataset.act==="delete"){pendingDel=cell;document.getElementById("verDelName").textContent=cell.dataset.lang+" "+cell.dataset.ver;document.getElementById("delVersion").classList.add("open")}return}setViewing(cell)})});nickInput.addEventListener("keydown",function(e){if(e.key!=="Enter"||!this.value.trim())return;e.preventDefault();var cell=table.querySelector(".ver-cell.viewing");if(!cell)return;var names=getNicknames(cell);names.push(this.value.trim());setNicknames(cell,names);this.value="";renderNicknameField(cell)});nickField.addEventListener("click",function(e){var btn=e.target.closest("[data-remove]");if(!btn)return;var cell=table.querySelector(".ver-cell.viewing");if(!cell)return;var name=btn.closest(".tag").textContent.trim();setNicknames(cell,getNicknames(cell).filter(function(n){return n!==name}));renderNicknameField(cell)});table.querySelectorAll(".ver-cell:not(.add)").forEach(renderCellLabel);var initialCell=table.querySelector(".ver-cell.viewing");if(initialCell)renderNicknameField(initialCell)})();</script>
+</body>
+</html>
