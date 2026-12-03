@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAVEN｜處置紀錄詳細資訊</title>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/kit.css">
+<script src="https://kit.fontawesome.com/ad292225f2.js" crossorigin="anonymous"></script>
+<style>.table.cols-fixed>table>tbody>tr>td:not(.sticky-r){white-space:nowrap}.cell-tag{margin-left:var(--space-xs)}.kpi-row{margin-bottom:var(--space-xl)}.block{margin-top:var(--space-xl)}</style>
+</head>
+<body data-page="records">
+<main class="content" hidden>
+  <div class="sheet">
+    <div class="detail-head">
+      <h1 id="title"></h1>
+      <div class="page-head-actions"><button class="btn btn-danger" id="revokeOpen" data-open="#revokeModal">撤銷</button></div>
+    </div>
+    <dl class="def-list" id="summary"></dl>
+    <div class="block">
+      <h2 class="section-title">範圍</h2>
+      <div class="kpi-row">
+        <div class="kpi"><div class="kpi-label">弱點</div><div class="kpi-line"><span class="kpi-num" id="kRec"></span><span class="kpi-unit">筆</span></div></div>
+        <div class="kpi"><div class="kpi-label">軟體</div><div class="kpi-line"><span class="kpi-num" id="kSw"></span><span class="kpi-unit">項</span></div></div>
+        <div class="kpi"><div class="kpi-label">裝置</div><div class="kpi-line"><span class="kpi-num" id="kDev"></span><span class="kpi-unit">台</span></div></div>
+      </div>
+    </div>
+    <div class="block">
+      <h2 class="section-title">涉及裝置</h2>
+      <div class="table cols-fixed scroll-x" id="devTable">
+        <table><colgroup></colgroup><thead><tr></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+    <div class="block">
+      <h2 class="section-title">弱點</h2>
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <div class="view-toggle multi-select tone-toggle" id="sevToggle">
+            <button class="btn btn-sm btn-secondary" data-view="critical" data-tone="critical">嚴重</button>
+            <button class="btn btn-sm btn-secondary" data-view="high" data-tone="danger">高</button>
+            <button class="btn btn-sm btn-secondary" data-view="medium" data-tone="warning">中</button>
+            <button class="btn btn-sm btn-secondary" data-view="low" data-tone="success">低</button>
+          </div>
+          <span class="toolbar-sep"></span>
+          <div class="filter-chips">
+          <span class="chip setting" id="sizeChip" data-field="每頁顯示">每頁顯示：10 筆 <i class="fa-solid fa-sort"></i>
+            <div class="chip-menu"><div class="current">10 筆</div><div>20 筆</div><div>50 筆</div><div>100 筆</div></div>
+          </span>
+        </div>
+          <span class="count-note" id="countNote"></span>
+        </div>
+      </div>
+      <div class="table cols-fixed scroll-x" id="vulnTable">
+        <table><colgroup></colgroup><thead><tr></tr></thead><tbody></tbody></table>
+      </div>
+      <div class="pagination" id="pager"></div>
+    </div>
+    <div class="sheet-footer"><a class="btn btn-secondary" href="risk-records.html"><i class="fa-solid fa-arrow-left"></i>返回清單</a></div>
+  </div>
+</main>
+<div class="overlay" id="revokeModal">
+  <div class="modal modal-confirm">
+    <div class="modal-body">
+      <p class="confirm-title is-danger">確定要撤銷這筆紀錄嗎？</p>
+      <p id="revokeText"></p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" data-close>取消</button>
+      <button class="btn btn-danger" id="revokeBtn">撤銷</button>
+    </div>
+  </div>
+</div>
+<div class="msg-stack">
+  <div class="msg msg-success" id="toast" role="status" hidden><i class="fa-solid fa-circle-check"></i><span id="toastText"></span></div>
+</div>
+<script src="../assets/shell.js"></script>
+<script src="../assets/kit.js"></script>
+<script src="risk-data.js"></script>
+<script src="risk-table.js"></script>
+<script>let revoking,toastTimer;const revokeText=l=>`${l.no} 的 ${l.ids.length} 筆弱點會回到待處置`;function toast(msg){document.querySelector("#toastText").textContent=msg;document.querySelector("#toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>document.querySelector("#toast").hidden=true,5e3)}const $=s=>document.querySelector(s);const log=logs.find(l=>l.no===new URLSearchParams(location.search).get("no"))||logs[logs.length-1];const vulns=logVulns(log);const sevOn=new Set;$("#title").textContent=`處置紀錄 ${log.no}`;const last=$(".breadcrumb .crumb.last");last.outerHTML=`<a class="crumb" href="risk-records.html">風險處置紀錄</a><span class="sep">/</span><span class="crumb last">${log.no}</span>`;$("#kRec").textContent=vulns.length;$("#kSw").textContent=uniq(vulns,"software");$("#kDev").textContent=logDevices(log).length;function renderSummary(){const status=logStatus(log);$("#summary").innerHTML=[["狀態",statusTag(status)+(log.revoked?`<span class="cell-tag">${slash(log.revoked)} 撤銷</span>`:"")],["接受原因",esc(log.reason)],["說明",esc(log.note||"—")],["接受日期",slash(log.date)],["有效期限",logExpiry(log)],["操作人",log.user]].map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("");$("#revokeOpen").hidden=status!=="有效"}renderSummary();const devices=listTable({root:"#devTable",empty:"沒有裝置",rows:()=>logDevices(log).map(d=>({name:d,type:DEVICES.find(v=>v.id===d).type,count:vulns.filter(r=>r.device===d).length,date:"",expiry:"",note:"",...info[d]&&{date:info[d].date,expiry:info[d].expiry,note:info[d].note}})),cols:[{key:"name",label:"裝置",w:150,filter:"kw",cls:"sticky-l"},{key:"type",label:"類型",w:120,filter:"enum"},{key:"count",label:"本次弱點筆數",w:140,filter:"kw",num:true},{key:"date",label:"上次接受日期",w:140,filter:"kw",text:x=>x.date?slash(x.date):"",html:x=>x.date?slash(x.date):"—"},{key:"expiry",label:"目前有效期限",w:200,filter:"kw",text:x=>x.expiry?slash(x.expiry):"",html:x=>x.expiry?expiryCell(x):"—"},{key:"note",label:"目前說明",w:0,filter:"kw",html:x=>esc(x.note||"—")}]});const list=listTable({root:"#vulnTable",unit:"筆弱點",pager:"#pager",count:"#countNote",chip:"#sizeChip",empty:"沒有符合條件的弱點",rows:()=>vulns.filter(r=>!sevOn.size||sevOn.has(r.sev)),cols:[{key:"cve",label:"弱點名稱",w:200,filter:"kw",cls:"sticky-l"},{key:"device",label:"裝置",w:180,filter:"kw"},{key:"software",label:"軟體",w:0,filter:"kw"},{key:"score",label:"風險",w:140,filter:"kw",html:r=>`<span class="tag ${SEV[r.sev][1]}">${SEV[r.sev][0]} ${r.score}</span>`}]});document.addEventListener("click",e=>{if(!e.target.closest("#sevToggle .btn"))return;sevOn.clear();document.querySelectorAll("#sevToggle .btn.btn-primary").forEach(b=>sevOn.add(b.dataset.view));list.reset()},true);$("#revokeOpen").addEventListener("click",()=>{revoking=log;$("#revokeText").textContent=revokeText(log)});$("#revokeBtn").onclick=()=>{revokeLog(log);$("#revokeModal").classList.remove("open");renderSummary();devices.render();toast(`已撤銷 ${log.no}`)};</script>
+</body>
+</html>
