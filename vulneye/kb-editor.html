@@ -8,12 +8,12 @@
 <link rel="stylesheet" href="../assets/tokens.css">
 <link rel="stylesheet" href="../assets/kit.css">
 <script src="https://kit.fontawesome.com/ad292225f2.js" crossorigin="anonymous"></script>
-<style>.kb-head{font:var(--weight-semibold) var(--text-subheading);margin-bottom:var(--space-m)}.review-note{display:block;margin-top:var(--space-xxs);font:var(--weight-regular) var(--text-caption2);color:var(--text-disable)}.ver-cell{display:inline-flex;align-items:center;gap:var(--space-xxs);flex-wrap:wrap;max-width:220px;padding:var(--space-xxs) var(--space-s);border-radius:var(--radius-btn);border:1px solid var(--border-default);font:var(--weight-semibold) var(--text-caption2);color:var(--text-color);cursor:pointer}.ver-cell .ver-cell-label{white-space:nowrap}.ver-cell .ver-cell-nick{padding:0 var(--space-xxs)}.ver-cell:hover{border-color:var(--btn-hover);color:var(--btn-hover)}.ver-cell.viewing{border-color:var(--btn-hover);background:var(--bg-actived);color:var(--btn-hover)}.ver-cell.add{border-style:dashed;color:var(--text-disable)}.ver-cell.add:hover{border-color:var(--btn-hover);color:var(--btn-hover)}.ver-cell .ver-tag-default{display:none}.ver-cell.is-default .ver-tag-default{display:inline-flex}.ver-cell :is(.icon-star,.icon-trash){font-size:12px;color:var(--text-disable)}.ver-cell .icon-star:hover{color:var(--btn-default)}.ver-cell .icon-trash:hover{color:var(--tag-red-text)}.ver-cell.is-default :is(.icon-star,.icon-trash){display:none}.prose-grid{display:grid;grid-template-columns:1fr;gap:var(--space-m);margin-bottom:var(--space-m)}.table td :is(.input,.selector){min-width:0}</style>
+<style>.content-actions{display:flex;align-items:center;gap:var(--space-xs)}.review-note{display:block;margin-top:var(--space-xxs);font:var(--weight-regular) var(--text-caption2);color:var(--text-color)}.ver-cell{display:inline-flex;align-items:center;gap:var(--space-xxs);flex-wrap:wrap;max-width:220px;padding:var(--space-xxs) var(--space-s);border-radius:var(--radius-btn);border:1px solid var(--border-default);font:var(--weight-semibold) var(--text-caption2);color:var(--text-color);cursor:pointer}.ver-cell .ver-cell-label{white-space:nowrap}.ver-cell .ver-cell-nick{padding:0 var(--space-xxs)}.ver-cell:hover{border-color:var(--btn-hover);color:var(--btn-hover)}.ver-cell.viewing{border-color:var(--btn-hover);background:var(--bg-actived);color:var(--btn-hover)}.ver-cell.add{border-style:dashed;color:var(--text-link)}.ver-cell.add:hover{border-color:var(--btn-hover);color:var(--btn-hover)}.ver-cell .ver-tag-default{display:none}.ver-cell.is-default .ver-tag-default{display:inline-flex}.ver-cell :is(.icon-star,.icon-trash){font-size:12px;color:var(--text-disable)}.ver-cell .icon-star:hover{color:var(--btn-default)}.ver-cell .icon-trash:hover{color:var(--tag-red-text)}.ver-cell.is-default :is(.icon-star,.icon-trash){display:none}.table td :is(.input,.selector){min-width:0}</style>
 </head>
 <body data-page="kb-editor" data-crumb-last="Reflected Cross-Site Scripting">
 <main class="content" hidden>
   <div class="sheet">
-    <h1 class="kb-head">Reflected Cross-Site Scripting</h1>
+    <div class="detail-head"><h1>Reflected Cross-Site Scripting</h1></div>
     <div class="page-tabs">
       <button class="page-tab active" data-panel="info">詳細資料</button>
       <button class="page-tab" data-panel="content">弱點內容</button>
@@ -35,6 +35,7 @@
       </dl>
     </section>
     <section class="tab-panel" data-panel-id="content" hidden>
+      <p class="required-note"><span class="req">*</span> 為必填欄位</p>
       <div class="section">
         <div class="section-title">不隨版本</div>
         <form class="form-ll">
@@ -70,21 +71,21 @@
             <tbody>
               <tr>
                 <td class="sticky-l">V1</td>
-                <td><span class="ver-cell" data-lang="繁中" data-ver="V1" data-modified="2026/08/20 10:00" data-editor="王小華"><span class="ver-cell-label">V1</span><span class="ver-tag-default tag tag-success" style="padding:0 var(--space-xxs)">預設</span><i class="fa-solid fa-star icon-star" data-act="default" title="設為預設"></i><i class="fa-solid fa-trash icon-trash" data-act="delete" title="刪除"></i></span></td>
-                <td><span class="ver-cell" data-lang="英文" data-ver="V1" data-modified="2026/08/21 09:15" data-editor="Alex Demo"><span class="ver-cell-label">V1</span><span class="ver-tag-default tag tag-success" style="padding:0 var(--space-xxs)">預設</span><i class="fa-solid fa-star icon-star" data-act="default" title="設為預設"></i><i class="fa-solid fa-trash icon-trash" data-act="delete" title="刪除"></i></span></td>
-                <td><span class="ver-cell" data-lang="日文" data-ver="V1" data-modified="2026/08/22 11:40" data-editor="山田花子"><span class="ver-cell-label">V1</span><span class="ver-tag-default tag tag-success" style="padding:0 var(--space-xxs)">預設</span><i class="fa-solid fa-star icon-star" data-act="default" title="設為預設"></i><i class="fa-solid fa-trash icon-trash" data-act="delete" title="刪除"></i></span></td>
+                <td><span class="ver-cell" data-lang="繁中" data-ver="V1" data-modified="2026/08/20 10:00" data-editor="王小華"><span class="ver-cell-label">V1</span><span class="ver-tag-default tag tag-success" style="padding:0 var(--space-xxs)">預設</span><i class="fa-solid fa-star icon-star" data-act="default" role="button" title="設為預設" aria-label="設為預設"></i><i class="fa-solid fa-trash icon-trash" data-act="delete" role="button" title="刪除" aria-label="刪除"></i></span></td>
+                <td><span class="ver-cell" data-lang="英文" data-ver="V1" data-modified="2026/08/21 09:15" data-editor="Alex Demo"><span class="ver-cell-label">V1</span><span class="ver-tag-default tag tag-success" style="padding:0 var(--space-xxs)">預設</span><i class="fa-solid fa-star icon-star" data-act="default" role="button" title="設為預設" aria-label="設為預設"></i><i class="fa-solid fa-trash icon-trash" data-act="delete" role="button" title="刪除" aria-label="刪除"></i></span></td>
+                <td><span class="ver-cell" data-lang="日文" data-ver="V1" data-modified="2026/08/22 11:40" data-editor="山田花子"><span class="ver-cell-label">V1</span><span class="ver-tag-default tag tag-success" style="padding:0 var(--space-xxs)">預設</span><i class="fa-solid fa-star icon-star" data-act="default" role="button" title="設為預設" aria-label="設為預設"></i><i class="fa-solid fa-trash icon-trash" data-act="delete" role="button" title="刪除" aria-label="刪除"></i></span></td>
                 <td class="sticky-r">—</td>
               </tr>
               <tr>
                 <td class="sticky-l">V2</td>
-                <td><span class="ver-cell" data-lang="繁中" data-ver="V2" data-nickname="審閱版" data-modified="2026/08/28 14:30" data-editor="王小華"><span class="ver-cell-label">V2</span><span class="ver-tag-default tag tag-success" style="padding:0 var(--space-xxs)">預設</span><i class="fa-solid fa-star icon-star" data-act="default" title="設為預設"></i><i class="fa-solid fa-trash icon-trash" data-act="delete" title="刪除"></i></span></td>
+                <td><span class="ver-cell" data-lang="繁中" data-ver="V2" data-nickname="審閱版" data-modified="2026/08/28 14:30" data-editor="王小華"><span class="ver-cell-label">V2</span><span class="ver-tag-default tag tag-success" style="padding:0 var(--space-xxs)">預設</span><i class="fa-solid fa-star icon-star" data-act="default" role="button" title="設為預設" aria-label="設為預設"></i><i class="fa-solid fa-trash icon-trash" data-act="delete" role="button" title="刪除" aria-label="刪除"></i></span></td>
                 <td><span class="ver-cell add"><i class="fa-solid fa-plus"></i>新增版本</span></td>
-                <td><span class="ver-cell" data-lang="日文" data-ver="V2" data-nickname="正式版" data-modified="2026/08/30 17:05" data-editor="山田花子"><span class="ver-cell-label">V2</span><span class="ver-tag-default tag tag-success" style="padding:0 var(--space-xxs)">預設</span><i class="fa-solid fa-star icon-star" data-act="default" title="設為預設"></i><i class="fa-solid fa-trash icon-trash" data-act="delete" title="刪除"></i></span></td>
+                <td><span class="ver-cell" data-lang="日文" data-ver="V2" data-nickname="正式版" data-modified="2026/08/30 17:05" data-editor="山田花子"><span class="ver-cell-label">V2</span><span class="ver-tag-default tag tag-success" style="padding:0 var(--space-xxs)">預設</span><i class="fa-solid fa-star icon-star" data-act="default" role="button" title="設為預設" aria-label="設為預設"></i><i class="fa-solid fa-trash icon-trash" data-act="delete" role="button" title="刪除" aria-label="刪除"></i></span></td>
                 <td class="sticky-r">—</td>
               </tr>
               <tr>
                 <td class="sticky-l">V3</td>
-                <td><span class="ver-cell is-default viewing" data-lang="繁中" data-ver="V3" data-nickname="標準範本,已核可" data-modified="2026/09/04 16:01" data-editor="王小華"><span class="ver-cell-label">V3</span><span class="ver-tag-default tag tag-success" style="padding:0 var(--space-xxs)">預設</span><i class="fa-solid fa-star icon-star" data-act="default" title="設為預設"></i><i class="fa-solid fa-trash icon-trash" data-act="delete" title="刪除"></i></span></td>
+                <td><span class="ver-cell is-default viewing" data-lang="繁中" data-ver="V3" data-nickname="標準範本,已核可" data-modified="2026/09/04 16:01" data-editor="王小華"><span class="ver-cell-label">V3</span><span class="ver-tag-default tag tag-success" style="padding:0 var(--space-xxs)">預設</span><i class="fa-solid fa-star icon-star" data-act="default" role="button" title="設為預設" aria-label="設為預設"></i><i class="fa-solid fa-trash icon-trash" data-act="delete" role="button" title="刪除" aria-label="刪除"></i></span></td>
                 <td>—</td>
                 <td><span class="ver-cell add"><i class="fa-solid fa-plus"></i>新增版本</span></td>
                 <td class="sticky-r">—</td>
@@ -99,27 +100,37 @@
           <dt>最後編輯者</dt><dd id="verBasicInfo-editor">王小華</dd>
         </dl>
       </div>
-      <div class="col-split main-side">
-        <div class="prose-grid" style="margin-bottom:0">
-          <div class="field">
+      <div class="section">
+        <div class="section-title">版本內容</div>
+        <div class="col-split main-side">
+        <form class="form-ll">
+          <div class="ff">
             <label>版本簡稱</label>
-            <div class="tag-field" id="verNicknameField">
-              <input placeholder="輸入後按 Enter 新增標籤">
+            <div class="ff-control">
+              <div class="tag-field" id="verNicknameField">
+                <input placeholder="輸入後按 Enter 新增標籤">
+              </div>
             </div>
           </div>
-          <div class="field">
+          <div class="ff wide">
             <label>弱點說明</label>
-            <textarea class="input" rows="6" placeholder="這個弱點是什麼、為什麼會發生"></textarea>
+            <div class="ff-control">
+              <textarea class="input" rows="6" placeholder="這個弱點是什麼、為什麼會發生"></textarea>
+            </div>
           </div>
-          <div class="field">
+          <div class="ff wide">
             <label>建議修補方式</label>
-            <textarea class="input" rows="6" placeholder="怎麼修，可用 {代號} 帶入校對時填的值">您應該過濾使用者輸入的內容。</textarea>
+            <div class="ff-control">
+              <textarea class="input" rows="6" placeholder="怎麼修，可用 {代號} 帶入校對時填的值">您應該過濾使用者輸入的內容。</textarea>
+            </div>
           </div>
-          <div class="field">
+          <div class="ff wide">
             <label>弱點影響</label>
-            <textarea class="input" rows="3" placeholder="被利用後會造成什麼"></textarea>
+            <div class="ff-control">
+              <textarea class="input" rows="3" placeholder="被利用後會造成什麼"></textarea>
+            </div>
           </div>
-        </div>
+        </form>
         <div>
           <div class="section-sub">可用變數</div>
           <dl class="def-list">
@@ -138,36 +149,37 @@
           </dl>
         </div>
       </div>
+      </div>
       <div class="section">
-        <div class="section-sub">校對時要填的欄位</div>
+        <div class="section-title">校對時要填的欄位</div>
         <div class="table cols-fixed">
           <table>
             <colgroup><col style="width:180px"><col><col style="width:150px"><col style="width:80px"><col style="width:92px"><col style="width:72px"></colgroup>
             <thead>
               <tr>
-                <th>代號 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入代號關鍵字"></div></th><th>顯示名稱 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入顯示名稱關鍵字"></div></th><th>型別 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">欄位篩選</div><label><input type="checkbox"><span>自由填寫</span></label></div></th>
-                <th class="num-col">必填 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">欄位篩選</div><label><input type="checkbox"><span>是</span></label><label><input type="checkbox"><span>否</span></label></div></th><th class="num-col">可多筆 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">欄位篩選</div><label><input type="checkbox"><span>是</span></label><label><input type="checkbox"><span>否</span></label></div></th>
-                <th style="text-align:right">操作</th>
+                <th>代號 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入代號關鍵字"></div></th><th>顯示名稱 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入顯示名稱關鍵字"></div></th><th>型別 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">欄位篩選</div><label><input type="checkbox" checked><span>自由填寫</span></label></div></th>
+                <th>必填 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">欄位篩選</div><label><input type="checkbox" checked><span>是</span></label><label><input type="checkbox" checked><span>否</span></label></div></th><th>可多筆 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">欄位篩選</div><label><input type="checkbox" checked><span>是</span></label><label><input type="checkbox" checked><span>否</span></label></div></th>
+                <th class="col-actions">操作</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td>affected_param</td><td>受影響參數</td><td>自由填寫</td>
-                <td class="num-col">是</td><td class="num-col">—</td>
-                <td><div class="row-actions" style="justify-content:flex-end"><span class="row-action danger">刪除</span></div></td>
+                <td>是</td><td>否</td>
+                <td class="col-actions"><div class="row-actions"><span class="row-action danger">刪除</span></div></td>
               </tr>
               <tr>
                 <td>payload</td><td>測試 payload</td><td>自由填寫</td>
-                <td class="num-col">—</td><td class="num-col">是</td>
-                <td><div class="row-actions" style="justify-content:flex-end"><span class="row-action danger">刪除</span></div></td>
+                <td>否</td><td>是</td>
+                <td class="col-actions"><div class="row-actions"><span class="row-action danger">刪除</span></div></td>
               </tr>
               <tr>
                 <td><input class="input input-sm" placeholder="例 service_name"></td>
                 <td><input class="input input-sm" placeholder="給校對者看的名稱"></td>
-                <td><div class="selector input-sm"><span>自由填寫</span><i class="fa-solid fa-angle-down"></i></div></td>
-                <td class="num-col"><input type="checkbox"></td>
-                <td class="num-col"><input type="checkbox"></td>
-                <td style="text-align:right"><span class="row-action action">新增</span></td>
+                <td><div class="selector input-sm"><span>自由填寫</span><i class="fa-solid fa-angle-down"></i><div class="dropdown"><div class="dropdown-option current">自由填寫</div></div></div></td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td class="col-actions"><span class="row-action action">新增</span></td>
               </tr>
             </tbody>
           </table>
@@ -184,17 +196,19 @@
       <a class="btn btn-secondary" href="kb-list.html"><i class="fa-solid fa-arrow-left"></i>返回清單</a>
       <div class="right">
         <button class="btn btn-secondary"><i class="fa-solid fa-check"></i>標示為已確認</button>
-        <button class="btn btn-secondary">另存新版</button>
-        <button class="btn btn-primary">儲存</button>
+        <div class="tab-panel content-actions" data-panel-id="content" hidden>
+          <button class="btn btn-secondary">另存新版</button>
+          <button class="btn btn-primary">儲存</button>
+        </div>
       </div>
     </div>
   </div>
 </main>
 <div class="overlay" id="delVersion">
-  <div class="modal" style="width:440px">
+  <div class="modal modal-confirm">
     <div class="modal-body">
-      <p style="font:var(--weight-semibold) var(--text-body);color:var(--tag-red-text)">確定要刪除「<span id="verDelName"></span>」嗎？</p>
-      <p class="help">刪除後，這個版本的內容會一併移除，無法復原。</p>
+      <p class="confirm-title is-danger">確定要刪除「<span id="verDelName"></span>」嗎？</p>
+      <p>刪除後，這個版本的內容會一併移除，無法復原。</p>
     </div>
     <div class="modal-footer">
       <button class="btn btn-secondary" data-close>取消</button>

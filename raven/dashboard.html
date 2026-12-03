@@ -21,7 +21,7 @@
     <label class="checkbox-row"><input type="checkbox" checked> 僅顯示上架裝置</label>
     <label class="checkbox-row"><input type="checkbox"> 包含子單位</label>
     <span class="spacer"></span>
-    <button class="btn btn-secondary btn-icon btn-sm" title="進階篩選"><i class="fa-solid fa-filter"></i></button>
+    <button class="btn btn-secondary btn-icon btn-sm" title="進階篩選" aria-label="進階篩選"><i class="fa-solid fa-filter"></i></button>
   </div>
   <div class="kpi-row raised">
     <div class="kpi">
@@ -38,7 +38,7 @@
     </div>
     <div class="kpi">
       <span class="kpi-label">未修補 KEV</span>
-      <div class="kpi-line"><span class="kpi-num" style="color:var(--tag-purple-text)">12</span><span class="kpi-sub">影響 8 個單位</span></div>
+      <div class="kpi-line"><span class="kpi-num is-critical">12</span><span class="kpi-sub">影響 8 個單位</span></div>
     </div>
     <div class="kpi">
       <span class="kpi-label">本週處理率</span>
@@ -99,11 +99,11 @@
         </div>
       </div>
       <div class="chart-bars">
-        <div class="col"><div class="bar" style="height:26%;background:var(--critical-500)"></div><span class="lbl">嚴重 · 32</span></div>
-        <div class="col"><div class="bar" style="height:40%;background:var(--danger-500)"></div><span class="lbl">高 · 48</span></div>
-        <div class="col"><div class="bar" style="height:72%;background:var(--warning-500)"></div><span class="lbl">中 · 210</span></div>
-        <div class="col"><div class="bar" style="height:100%;background:var(--success-500)"></div><span class="lbl">低 · 640</span></div>
-        <div class="col"><div class="bar" style="height:44%;background:var(--gray-300)"></div><span class="lbl">未評 · 274</span></div>
+        <div class="col"><div class="bar" style="height:26%;background:var(--critical-500)"></div><span class="lbl">嚴重<br>32</span></div>
+        <div class="col"><div class="bar" style="height:40%;background:var(--danger-500)"></div><span class="lbl">高<br>48</span></div>
+        <div class="col"><div class="bar" style="height:72%;background:var(--warning-500)"></div><span class="lbl">中<br>210</span></div>
+        <div class="col"><div class="bar" style="height:100%;background:var(--success-500)"></div><span class="lbl">低<br>640</span></div>
+        <div class="col"><div class="bar" style="height:44%;background:var(--gray-300)"></div><span class="lbl">未評<br>274</span></div>
       </div>
     </div>
     <div class="chart-card span-2">
@@ -133,12 +133,12 @@
         </div>
       </div>
       <div class="chart-bars">
-        <div class="col"><div class="bar" style="height:100%"></div><span class="lbl">資訊室 · 9</span></div>
-        <div class="col"><div class="bar" style="height:78%"></div><span class="lbl">財務處 · 7</span></div>
-        <div class="col"><div class="bar" style="height:56%"></div><span class="lbl">人事室 · 5</span></div>
-        <div class="col"><div class="bar" style="height:44%"></div><span class="lbl">研發部 · 4</span></div>
-        <div class="col"><div class="bar" style="height:33%"></div><span class="lbl">客服中心 · 3</span></div>
-        <div class="col"><div class="bar" style="height:22%"></div><span class="lbl">總務處 · 2</span></div>
+        <div class="col"><div class="bar" style="height:100%"></div><span class="lbl">資訊室<br>9</span></div>
+        <div class="col"><div class="bar" style="height:78%"></div><span class="lbl">財務處<br>7</span></div>
+        <div class="col"><div class="bar" style="height:56%"></div><span class="lbl">人事室<br>5</span></div>
+        <div class="col"><div class="bar" style="height:44%"></div><span class="lbl">研發部<br>4</span></div>
+        <div class="col"><div class="bar" style="height:33%"></div><span class="lbl">客服中心<br>3</span></div>
+        <div class="col"><div class="bar" style="height:22%"></div><span class="lbl">總務處<br>2</span></div>
       </div>
     </div>
     <div class="card span-6">
@@ -148,7 +148,7 @@
           <button class="card-tab" data-panel="recent">最新告警</button>
         </div>
         <div class="tools">
-          <a href="list.html">查看全部</a>
+          <a href="#">查看全部</a>
           <i class="fa-solid fa-up-right-and-down-left-from-center" title="展開"></i>
           <i class="fa-solid fa-ellipsis-vertical" title="更多"></i>
         </div>
@@ -164,15 +164,15 @@
                 <th>IP</th>
                 <th>風險評分 <i class="fa-solid fa-sort"></i></th>
                 <th>風險等級</th>
-                <th style="text-align:right">操作</th>
+                <th class="col-actions">操作</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td>demo-web-07</td><td>資訊室</td><td>198.51.100.47</td><td>96</td><td><span class="tag tag-critical">嚴重</span></td><td><div class="row-actions" style="justify-content:flex-end"><a class="row-action detail" href="detail.html">詳細資訊</a></div></td></tr>
-              <tr><td>demo-db-02</td><td>財務處</td><td>198.51.100.22</td><td>93</td><td><span class="tag tag-critical">嚴重</span></td><td><div class="row-actions" style="justify-content:flex-end"><a class="row-action detail" href="detail.html">詳細資訊</a></div></td></tr>
-              <tr><td>demo-vpn-01</td><td>資訊室</td><td>198.51.100.1</td><td>88</td><td><span class="tag tag-danger">高</span></td><td><div class="row-actions" style="justify-content:flex-end"><a class="row-action detail" href="detail.html">詳細資訊</a></div></td></tr>
-              <tr><td>demo-file-04</td><td>人事室</td><td>198.51.100.114</td><td>81</td><td><span class="tag tag-danger">高</span></td><td><div class="row-actions" style="justify-content:flex-end"><a class="row-action detail" href="detail.html">詳細資訊</a></div></td></tr>
-              <tr><td>demo-mail-01</td><td>資訊室</td><td>198.51.100.39</td><td>77</td><td><span class="tag tag-warning">中</span></td><td><div class="row-actions" style="justify-content:flex-end"><a class="row-action detail" href="detail.html">詳細資訊</a></div></td></tr>
+              <tr><td>demo-web-07</td><td>資訊室</td><td>198.51.100.47</td><td>96</td><td><span class="tag tag-critical">嚴重</span></td><td class="col-actions"><div class="row-actions"><a class="row-action detail" href="#">詳細資訊</a></div></td></tr>
+              <tr><td>demo-db-02</td><td>財務處</td><td>198.51.100.22</td><td>93</td><td><span class="tag tag-critical">嚴重</span></td><td class="col-actions"><div class="row-actions"><a class="row-action detail" href="#">詳細資訊</a></div></td></tr>
+              <tr><td>demo-vpn-01</td><td>資訊室</td><td>198.51.100.1</td><td>88</td><td><span class="tag tag-danger">高</span></td><td class="col-actions"><div class="row-actions"><a class="row-action detail" href="#">詳細資訊</a></div></td></tr>
+              <tr><td>demo-file-04</td><td>人事室</td><td>198.51.100.114</td><td>81</td><td><span class="tag tag-danger">高</span></td><td class="col-actions"><div class="row-actions"><a class="row-action detail" href="#">詳細資訊</a></div></td></tr>
+              <tr><td>demo-mail-01</td><td>資訊室</td><td>198.51.100.39</td><td>77</td><td><span class="tag tag-warning">中</span></td><td class="col-actions"><div class="row-actions"><a class="row-action detail" href="#">詳細資訊</a></div></td></tr>
             </tbody>
           </table>
         </div>
@@ -187,15 +187,15 @@
                 <th>資產名稱</th>
                 <th>告警規則</th>
                 <th>嚴重程度</th>
-                <th style="text-align:right">操作</th>
+                <th class="col-actions">操作</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td>09/09 08:12</td><td>demo-web-07</td><td>KEV 漏洞出現</td><td><span class="tag tag-critical">嚴重</span></td><td><div class="row-actions" style="justify-content:flex-end"><a class="row-action detail" href="detail.html">查看</a></div></td></tr>
-              <tr><td>09/09 06:47</td><td>demo-vpn-01</td><td>高風險裝置新增</td><td><span class="tag tag-danger">高</span></td><td><div class="row-actions" style="justify-content:flex-end"><a class="row-action detail" href="detail.html">查看</a></div></td></tr>
-              <tr><td>09/08 22:30</td><td>demo-db-02</td><td>KEV 漏洞出現</td><td><span class="tag tag-critical">嚴重</span></td><td><div class="row-actions" style="justify-content:flex-end"><a class="row-action detail" href="detail.html">查看</a></div></td></tr>
-              <tr><td>09/08 19:05</td><td>demo-ap-11</td><td>防毒軟體離線逾 24 小時</td><td><span class="tag tag-warning">中</span></td><td><div class="row-actions" style="justify-content:flex-end"><a class="row-action detail" href="detail.html">查看</a></div></td></tr>
-              <tr><td>09/08 15:41</td><td>demo-file-04</td><td>MITRE ATT&CK 新技術命中</td><td><span class="tag tag-danger">高</span></td><td><div class="row-actions" style="justify-content:flex-end"><a class="row-action detail" href="detail.html">查看</a></div></td></tr>
+              <tr><td>09/09 08:12</td><td>demo-web-07</td><td>KEV 漏洞出現</td><td><span class="tag tag-critical">嚴重</span></td><td class="col-actions"><div class="row-actions"><a class="row-action detail" href="#">詳細資訊</a></div></td></tr>
+              <tr><td>09/09 06:47</td><td>demo-vpn-01</td><td>高風險裝置新增</td><td><span class="tag tag-danger">高</span></td><td class="col-actions"><div class="row-actions"><a class="row-action detail" href="#">詳細資訊</a></div></td></tr>
+              <tr><td>09/08 22:30</td><td>demo-db-02</td><td>KEV 漏洞出現</td><td><span class="tag tag-critical">嚴重</span></td><td class="col-actions"><div class="row-actions"><a class="row-action detail" href="#">詳細資訊</a></div></td></tr>
+              <tr><td>09/08 19:05</td><td>demo-ap-11</td><td>防毒軟體離線逾 24 小時</td><td><span class="tag tag-warning">中</span></td><td class="col-actions"><div class="row-actions"><a class="row-action detail" href="#">詳細資訊</a></div></td></tr>
+              <tr><td>09/08 15:41</td><td>demo-file-04</td><td>MITRE ATT&CK 新技術命中</td><td><span class="tag tag-danger">高</span></td><td class="col-actions"><div class="row-actions"><a class="row-action detail" href="#">詳細資訊</a></div></td></tr>
             </tbody>
           </table>
         </div>

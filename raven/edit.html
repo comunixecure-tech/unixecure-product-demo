@@ -36,13 +36,13 @@
         <div class="ff">
           <label>監控對象 <span class="req">*</span></label>
           <div class="ff-control">
-            <div class="selector"><span>全部資產</span><i class="fa-solid fa-angle-down"></i></div>
+            <div class="selector"><span>全部資產</span><i class="fa-solid fa-angle-down"></i><div class="dropdown"><div class="dropdown-option">全部資產</div><div class="dropdown-option">指定資產群組</div><div class="dropdown-option">指定單位</div></div></div>
           </div>
         </div>
         <div class="ff">
           <label>嚴重程度 <span class="req">*</span></label>
           <div class="ff-control">
-            <div class="selector"><span>請選擇</span><i class="fa-solid fa-angle-down"></i></div>
+            <div class="selector"><span class="placeholder">請選擇</span><i class="fa-solid fa-angle-down"></i><div class="dropdown"><div class="dropdown-option">嚴重</div><div class="dropdown-option">高</div><div class="dropdown-option">中</div><div class="dropdown-option">低</div></div></div>
           </div>
         </div>
         <div class="ff">
@@ -67,24 +67,24 @@
           <label>條件清單 <span class="req">*</span></label>
           <div class="ff-control">
             <div style="margin-bottom:var(--space-xs)">
-              <button type="button" class="btn btn-secondary"><i class="fa-solid fa-plus"></i>新增條件</button>
+              <button type="button" class="btn btn-secondary" id="addCond"><i class="fa-solid fa-plus"></i>新增條件</button>
             </div>
             <div class="table">
               <table>
                 <thead>
                   <tr>
-                    <th>參數</th><th>資料來源</th><th>運算子</th><th>門檻</th>
-                    <th style="text-align:right">操作</th>
+                    <th>參數 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入關鍵字"></div></th><th>資料來源 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入關鍵字"></div></th><th>運算子 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">欄位篩選</div><label><input type="checkbox" checked><span>＝</span></label><label><input type="checkbox" checked><span>≥</span></label></div></th><th>門檻 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入關鍵字"></div></th>
+                    <th class="col-actions">操作</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td>含 KEV 標記</td><td>CISA KEV</td><td>=</td><td>是</td>
-                    <td><div class="row-actions" style="justify-content:flex-end"><span class="row-action action">編輯</span><span class="row-action danger">刪除</span></div></td>
+                    <td class="col-actions"><div class="row-actions"><span class="row-action action">編輯</span><span class="row-action danger">刪除</span></div></td>
                   </tr>
                   <tr>
                     <td>EPSS 分數</td><td>FIRST EPSS</td><td>≥</td><td>88%</td>
-                    <td><div class="row-actions" style="justify-content:flex-end"><span class="row-action action">編輯</span><span class="row-action danger">刪除</span></div></td>
+                    <td class="col-actions"><div class="row-actions"><span class="row-action action">編輯</span><span class="row-action danger">刪除</span></div></td>
                   </tr>
                 </tbody>
               </table>
@@ -121,8 +121,7 @@
           <div class="ff-control">
             <label class="switch">
               <input type="checkbox" checked>
-              <span class="track"></span>
-              <span class="switch-label">啟用</span>
+              <span class="track" data-on="開啟" data-off="關閉"></span>
             </label>
             <div class="row" style="margin-top:var(--space-xs)">
               <div class="selector" style="min-width:120px"><span>00:00</span><i class="fa-solid fa-angle-down"></i></div>
@@ -140,28 +139,37 @@
           <div class="ff-control">
             <button type="button" class="btn btn-secondary" data-reveal="#estimate"><i class="fa-solid fa-flask"></i>執行結果預估</button>
             <p class="help">以目前條件套用到現有資產，估算會觸發的數量（不會實際發送通知）</p>
-            <div id="estimate" hidden style="margin-top:var(--space-m)">
+          </div>
+        </div>
+            <div id="estimate" hidden>
               <div class="kpi-row" style="margin-bottom:var(--space-m)">
                 <div class="kpi">
                   <span class="kpi-label">符合條件資產</span>
-                  <span class="kpi-num is-danger">12</span>
-                  <span class="kpi-sub">佔全部 1%</span>
+                  <div class="kpi-line"><span class="kpi-num is-danger">12</span><span class="kpi-sub">佔全部 1%</span></div>
                 </div>
                 <div class="kpi">
-                  <span class="kpi-label">近 30 天會觸發</span>
-                  <span class="kpi-num">7 次</span>
-                  <span class="kpi-sub">回放歷史資料</span>
+                  <span class="kpi-label"><span class="tip tip-left" data-tip="回放歷史資料估算">近 30 天會觸發</span></span>
+                  <div class="kpi-line"><span class="kpi-num">7 <span class="kpi-unit">次</span></span></div>
                 </div>
                 <div class="kpi">
-                  <span class="kpi-label">無法判斷</span>
-                  <span class="kpi-num is-warning">3</span>
-                  <span class="kpi-sub">缺 EPSS 分數</span>
+                  <span class="kpi-label"><span class="tip tip-left" data-tip="缺 EPSS 分數">無法判斷</span></span>
+                  <div class="kpi-line"><span class="kpi-num is-warning">3</span></div>
                 </div>
               </div>
+              <div class="toolbar">
+        <div class="toolbar-left">
+          <div class="filter-chips">
+            <span class="chip setting" data-field="每頁顯示">每頁顯示：10 筆 <i class="fa-solid fa-sort"></i>
+              <div class="chip-menu"><div class="current">10 筆</div><div>20 筆</div><div>50 筆</div><div>100 筆</div></div>
+            </span>
+          </div>
+          <span class="count-note">共 18 筆</span>
+        </div>
+      </div>
               <div class="table">
                 <table>
                   <thead>
-                    <tr><th>資產</th><th>命中條件</th><th>最近一次會觸發</th><th>判定</th></tr>
+                    <tr><th>資產 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入關鍵字"></div></th><th>命中條件 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入關鍵字"></div></th><th>最近一次會觸發 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入關鍵字"></div></th><th>判定 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">欄位篩選</div><label><input type="checkbox" checked><span>會觸發</span></label><label><input type="checkbox" checked><span>缺 EPSS</span></label></div></th></tr>
                   </thead>
                   <tbody>
                     <tr><td>demo-web-07</td><td>KEV + EPSS 92%</td><td>2026/09/06</td><td><span class="tag tag-danger">會觸發</span></td></tr>
@@ -171,14 +179,15 @@
                 </table>
               </div>
               <div class="pagination">
+                <button type="button" class="page" disabled title="首頁" aria-label="首頁"><i class="fa-solid fa-angles-left"></i></button>
+                <button type="button" class="page" disabled title="上一頁" aria-label="上一頁"><i class="fa-solid fa-angle-left"></i></button>
                 <button type="button" class="page current">1</button>
                 <button type="button" class="page">2</button>
-                <button type="button" class="page"><i class="fa-solid fa-angle-right"></i></button>
+                <button type="button" class="page" title="下一頁" aria-label="下一頁"><i class="fa-solid fa-angle-right"></i></button>
+                <button type="button" class="page" title="末頁" aria-label="末頁"><i class="fa-solid fa-angles-right"></i></button>
                 <span class="jump">跳至 <span class="mini-input">1 <i class="fa-solid fa-angle-down"></i></span> 頁</span>
               </div>
             </div>
-          </div>
-        </div>
       </div>
     </form>
     <div class="sheet-footer">
@@ -192,5 +201,6 @@
 </main>
 <script src="../assets/shell.js"></script>
 <script src="../assets/kit.js"></script>
+<script>document.getElementById("addCond").addEventListener("click",function(){var body=this.closest(".ff-control").querySelector("tbody");body.insertAdjacentHTML("beforeend",'<tr><td>CVSS 分數</td><td>NVD</td><td>≥</td><td>9.0</td><td class="col-actions"><div class="row-actions"><span class="row-action action">編輯</span><span class="row-action danger">刪除</span></div></td></tr>')});</script>
 </body>
 </html>

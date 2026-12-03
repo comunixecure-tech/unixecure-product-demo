@@ -15,30 +15,30 @@
     <div class="page-head">
       <div class="page-head-row">
         <h1>告警設定</h1>
-        <div class="page-head-actions">
-          <a class="btn btn-primary btn-sm" href="edit.html"><i class="fa-solid fa-plus"></i>新增告警規則</a>
-        </div>
       </div>
       <p class="page-desc">管理告警規則：設定哪些資產與漏洞條件會觸發通知，以及通知給誰</p>
     </div>
     <div class="toolbar">
       <div class="toolbar-left">
+        <div class="input input-sm toolbar-search"><input type="text" placeholder="關鍵字" aria-label="關鍵字"><i class="fa-solid fa-magnifying-glass"></i></div>
+        <span class="toolbar-sep"></span>
         <div class="filter-chips">
           <span class="chip setting" data-field="每頁顯示">每頁顯示：10 筆 <i class="fa-solid fa-sort"></i>
             <div class="chip-menu"><div class="current">10 筆</div><div>20 筆</div><div>50 筆</div><div>100 筆</div></div>
           </span>
-          <span class="chip setting" data-field="嚴重程度">嚴重程度：全部 <i class="fa-solid fa-sort"></i>
-            <div class="chip-menu"><div class="current">全部</div><div>嚴重</div><div>高</div><div>中</div><div>低</div></div>
+          <span class="chip setting" data-field="嚴重程度">嚴重程度 <i class="fa-solid fa-sort"></i>
+            <div class="chip-menu"><label><input type="checkbox"> 嚴重</label><label><input type="checkbox"> 高</label><label><input type="checkbox"> 中</label><label><input type="checkbox"> 低</label></div>
           </span>
           <span class="chip setting" data-field="狀態">狀態：全部 <i class="fa-solid fa-sort"></i>
             <div class="chip-menu"><div class="current">全部</div><div>啟用</div><div>停用</div></div>
           </span>
         </div>
-        <span class="count-note">共 6 筆規則</span>
+        <span class="count-note">共 6 筆</span>
       </div>
       <div class="toolbar-actions">
+        <a class="btn btn-primary btn-sm" href="edit.html"><i class="fa-solid fa-plus"></i>新增告警規則</a>
         <span class="col-config">
-          <button class="btn btn-secondary btn-icon btn-sm col-config-btn" title="編輯顯示欄位"><i class="fa-solid fa-sliders"></i></button>
+          <button class="btn btn-secondary btn-icon btn-sm col-config-btn" title="編輯顯示欄位" aria-label="編輯顯示欄位"><i class="fa-solid fa-sliders"></i></button>
           <div class="col-menu">
             <div class="hint">顯示欄位設定</div>
             <label class="locked"><input type="checkbox" checked disabled><span>規則名稱</span></label>
@@ -49,7 +49,7 @@
             <label class="locked"><input type="checkbox" checked disabled><span>操作</span></label>
           </div>
         </span>
-        <button class="btn btn-secondary btn-icon btn-sm" data-open="#advFilter" title="進階篩選"><i class="fa-solid fa-filter"></i></button>
+        <button class="btn btn-secondary btn-icon btn-sm" data-open="#advFilter" title="進階篩選" aria-label="進階篩選"><i class="fa-solid fa-filter"></i></button>
       </div>
     </div>
     <div class="table cols-fixed">
@@ -90,19 +90,19 @@
             <th data-col="4">通知管道 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i>
               <div class="col-menu">
                 <div class="hint">欄位篩選</div>
-                <label><input type="checkbox"><span>Email</span></label>
-                <label><input type="checkbox"><span>Slack</span></label>
-                <label><input type="checkbox"><span>簡訊</span></label>
+                <label><input type="checkbox" checked><span>Email</span></label>
+                <label><input type="checkbox" checked><span>Slack</span></label>
+                <label><input type="checkbox" checked><span>簡訊</span></label>
               </div>
             </th>
             <th data-col="5">狀態 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i>
               <div class="col-menu">
                 <div class="hint">欄位篩選</div>
-                <label><input type="checkbox"><span>啟用</span></label>
-                <label><input type="checkbox"><span>停用</span></label>
+                <label><input type="checkbox" checked><span>啟用</span></label>
+                <label><input type="checkbox" checked><span>停用</span></label>
               </div>
             </th>
-            <th style="text-align:right">操作</th>
+            <th class="col-actions">操作</th>
           </tr>
         </thead>
         <tbody>
@@ -113,35 +113,17 @@
             <td><span class="tag tag-critical">嚴重</span></td>
             <td>Email、Slack</td>
             <td><span class="status-cell status-on"><span class="status-dot"></span>啟用</span></td>
-            <td><div class="row-actions" style="justify-content:flex-end"><a class="row-action detail" href="detail.html">詳細資訊</a><a class="row-action action" href="edit.html">編輯</a><span class="row-action danger">刪除</span></div></td>
+            <td class="col-actions"><div class="row-actions"><a class="row-action detail" href="detail.html">詳細資訊</a><a class="row-action action" href="edit.html">編輯</a><span class="row-action danger">刪除</span></div></td>
           </tr>
           <tr class="subrow collapsed" data-child="g1">
             <td colspan="7">
-              <div class="subtable">
-                <table>
-                  <thead>
-                    <tr>
-                      <th class="cb-cell"></th>
-                      <th>條件名稱 <i class="fa-solid fa-sort"></i></th>
-                      <th>資料來源 <i class="fa-solid fa-sort"></i></th>
-                      <th>比較</th>
-                      <th>門檻</th>
-                      <th style="text-align:right">操作</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td class="cb-cell"><input type="checkbox" class="row-cb"></td>
-                      <td>含 KEV 標記</td><td>CISA KEV</td><td>=</td><td>是</td>
-                      <td><div class="row-actions" style="justify-content:flex-end"><a class="row-action action" href="edit.html">編輯</a><span class="row-action danger">刪除</span></div></td>
-                    </tr>
-                    <tr>
-                      <td class="cb-cell"><input type="checkbox" class="row-cb"></td>
-                      <td>EPSS 分數</td><td>FIRST EPSS</td><td>≥</td><td>88%</td>
-                      <td><div class="row-actions" style="justify-content:flex-end"><a class="row-action action" href="edit.html">編輯</a><span class="row-action danger">刪除</span></div></td>
-                    </tr>
-                  </tbody>
-                </table>
+              <div class="subrow-body">
+                <dl class="def-list cols-2">
+                  <dt>條件 1</dt><dd>含 KEV 標記（CISA KEV）＝ 是</dd>
+                  <dt>條件 2</dt><dd>EPSS 分數（FIRST EPSS）≥ 88%</dd>
+                  <dt>條件關係</dt><dd>全部符合</dd>
+                  <dt>最後修改</dt><dd>2026/11/20 14:05</dd>
+                </dl>
               </div>
             </td>
           </tr>
@@ -150,44 +132,46 @@
             <td>高風險裝置新增</td><td>裝置風險評分 ≥ 80</td>
             <td><span class="tag tag-danger">高</span></td><td>Email</td>
             <td><span class="status-cell status-on"><span class="status-dot"></span>啟用</span></td>
-            <td><div class="row-actions" style="justify-content:flex-end"><a class="row-action detail" href="detail.html">詳細資訊</a><a class="row-action action" href="edit.html">編輯</a><span class="row-action danger">刪除</span></div></td>
+            <td class="col-actions"><div class="row-actions"><a class="row-action detail" href="detail.html">詳細資訊</a><a class="row-action action" href="edit.html">編輯</a><span class="row-action danger">刪除</span></div></td>
           </tr>
           <tr>
             <td class="cb-cell"><button class="expander leaf"></button><input type="checkbox" class="row-cb"></td>
             <td>防毒軟體離線逾 24 小時</td><td>Agent 狀態 = 離線 且 時長 > 24h</td>
             <td><span class="tag tag-warning">中</span></td><td>Email、簡訊</td>
             <td><span class="status-cell status-on"><span class="status-dot"></span>啟用</span></td>
-            <td><div class="row-actions" style="justify-content:flex-end"><a class="row-action detail" href="detail.html">詳細資訊</a><a class="row-action action" href="edit.html">編輯</a><span class="row-action danger">刪除</span></div></td>
+            <td class="col-actions"><div class="row-actions"><a class="row-action detail" href="detail.html">詳細資訊</a><a class="row-action action" href="edit.html">編輯</a><span class="row-action danger">刪除</span></div></td>
           </tr>
           <tr>
             <td class="cb-cell"><button class="expander leaf"></button><input type="checkbox" class="row-cb"></td>
             <td>單位帳號總數異常成長</td><td>單日新增帳號 > 20</td>
             <td><span class="tag tag-warning">中</span></td><td>Email</td>
             <td><span class="status-cell status-off"><span class="status-dot"></span>停用</span></td>
-            <td><div class="row-actions" style="justify-content:flex-end"><a class="row-action detail" href="detail.html">詳細資訊</a><a class="row-action action" href="edit.html">編輯</a><span class="row-action danger">刪除</span></div></td>
+            <td class="col-actions"><div class="row-actions"><a class="row-action detail" href="detail.html">詳細資訊</a><a class="row-action action" href="edit.html">編輯</a><span class="row-action danger">刪除</span></div></td>
           </tr>
           <tr>
             <td class="cb-cell"><button class="expander leaf"></button><input type="checkbox" class="row-cb"></td>
             <td>MITRE ATT&CK 新技術命中</td><td>偵測到未曾出現的攻擊技術類型</td>
             <td><span class="tag tag-danger">高</span></td><td>Slack</td>
             <td><span class="status-cell status-on"><span class="status-dot"></span>啟用</span></td>
-            <td><div class="row-actions" style="justify-content:flex-end"><a class="row-action detail" href="detail.html">詳細資訊</a><a class="row-action action" href="edit.html">編輯</a><span class="row-action danger">刪除</span></div></td>
+            <td class="col-actions"><div class="row-actions"><a class="row-action detail" href="detail.html">詳細資訊</a><a class="row-action action" href="edit.html">編輯</a><span class="row-action danger">刪除</span></div></td>
           </tr>
           <tr>
             <td class="cb-cell"><button class="expander leaf"></button><input type="checkbox" class="row-cb"></td>
             <td>週報彙整完成</td><td>每週一 09:00</td>
             <td><span class="tag tag-success">低</span></td><td>Email</td>
             <td><span class="status-cell status-on"><span class="status-dot"></span>啟用</span></td>
-            <td><div class="row-actions" style="justify-content:flex-end"><a class="row-action detail" href="detail.html">詳細資訊</a><a class="row-action action" href="edit.html">編輯</a><span class="row-action danger">刪除</span></div></td>
+            <td class="col-actions"><div class="row-actions"><a class="row-action detail" href="detail.html">詳細資訊</a><a class="row-action action" href="edit.html">編輯</a><span class="row-action danger">刪除</span></div></td>
           </tr>
         </tbody>
       </table>
     </div>
     <div class="pagination">
+      <button class="page" disabled title="首頁" aria-label="首頁"><i class="fa-solid fa-angles-left"></i></button>
+      <button class="page" disabled title="上一頁" aria-label="上一頁"><i class="fa-solid fa-angle-left"></i></button>
       <button class="page current">1</button>
       <button class="page">2</button>
-      <button class="page"><i class="fa-solid fa-angle-right"></i></button>
-      <button class="page"><i class="fa-solid fa-angles-right"></i></button>
+      <button class="page" title="下一頁" aria-label="下一頁"><i class="fa-solid fa-angle-right"></i></button>
+      <button class="page" title="末頁" aria-label="末頁"><i class="fa-solid fa-angles-right"></i></button>
       <span class="jump">跳至
         <span class="mini-input">1 <i class="fa-solid fa-angle-down"></i></span>
         頁
@@ -224,7 +208,8 @@
       </div>
     </div>
     <div class="drawer-footer">
-      <button class="btn btn-text" data-close>清除</button>
+      <button class="btn btn-text footer-left" data-close>清空</button>
+      <button class="btn btn-secondary" data-close>取消</button>
       <button class="btn btn-primary" data-close>套用</button>
     </div>
   </div>

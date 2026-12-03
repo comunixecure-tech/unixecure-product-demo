@@ -8,7 +8,6 @@
 <link rel="stylesheet" href="../assets/tokens.css">
 <link rel="stylesheet" href="../assets/kit.css">
 <script src="https://kit.fontawesome.com/ad292225f2.js" crossorigin="anonymous"></script>
-<style>.page-head h1{font:var(--weight-semibold) var(--text-subheading)}</style>
 </head>
 <body data-page="scan-jobs">
 <main class="content" hidden>
@@ -42,8 +41,20 @@
         <span class="count-note">共 4 筆</span>
       </div>
       <div class="toolbar-actions">
-        <button class="btn btn-secondary btn-sm"><i class="fa-solid fa-rotate"></i>重新整理</button>
         <button class="btn btn-primary btn-sm" data-open="#uploadScan"><i class="fa-solid fa-upload"></i>上傳掃描</button>
+        <button class="btn btn-secondary btn-icon btn-sm" title="重新整理" aria-label="重新整理"><i class="fa-solid fa-rotate"></i></button>
+        <span class="col-config">
+          <button class="btn btn-secondary btn-icon btn-sm col-config-btn" title="編輯顯示欄位" aria-label="編輯顯示欄位"><i class="fa-solid fa-sliders"></i></button>
+          <div class="col-menu">
+            <div class="hint">顯示欄位設定</div>
+            <label class="locked"><input type="checkbox" checked disabled><span>掃描名稱</span></label>
+            <label><input type="checkbox" data-col="1" checked><span>掃描階段</span></label>
+            <label><input type="checkbox" data-col="2" checked><span>完成時間</span></label>
+            <label><input type="checkbox" data-col="3" checked><span>掃描狀態</span></label>
+            <label><input type="checkbox" data-col="4" checked><span>報告狀態</span></label>
+            <label class="locked"><input type="checkbox" checked disabled><span>操作</span></label>
+          </div>
+        </span>
       </div>
     </div>
     <div class="table cols-fixed scroll-x">
@@ -64,60 +75,60 @@
                 <input class="kw" type="text" placeholder="輸入掃描名稱關鍵字">
               </div>
             </th>
-            <th>檢測類型 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i>
+            <th>掃描階段 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i>
               <div class="col-menu">
                 <div class="hint">欄位篩選</div>
-                <label><input type="checkbox"><span>初掃</span></label>
-                <label><input type="checkbox"><span>複掃</span></label>
+                <label><input type="checkbox" checked><span>初掃</span></label>
+                <label><input type="checkbox" checked><span>複掃</span></label>
               </div>
             </th>
             <th>完成時間 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入完成時間關鍵字"></div></th>
-            <th>掃描狀態 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">欄位篩選</div><label><input type="checkbox"><span>已完成</span></label><label><input type="checkbox"><span>掃描中</span></label><label><input type="checkbox"><span>解析失敗</span></label></div></th>
-            <th>報告狀態 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">欄位篩選</div><label><input type="checkbox"><span>未開始</span></label><label><input type="checkbox"><span>潤飾中</span></label><label><input type="checkbox"><span>待送出</span></label></div></th>
-            <th class="sticky-r" style="text-align:right">操作</th>
+            <th>掃描狀態 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">欄位篩選</div><label><input type="checkbox" checked><span>已完成</span></label><label><input type="checkbox" checked><span>掃描中</span></label><label><input type="checkbox" checked><span>解析失敗</span></label></div></th>
+            <th>報告狀態 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">欄位篩選</div><label><input type="checkbox" checked><span>未開始</span></label><label><input type="checkbox" checked><span>潤飾中</span></label><label><input type="checkbox" checked><span>待送出</span></label></div></th>
+            <th class="sticky-r col-actions">操作</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td class="sticky-l">主機弱掃</td>
-            <td><span class="tag tag-success">複掃</span></td>
+            <td><span class="tag tag-gray">複掃</span></td>
             <td>2026/09/04 15:50</td>
             <td><span class="tag tag-success">已完成</span></td>
             <td><span class="tag tag-info">潤飾中</span></td>
-            <td class="sticky-r"><div class="row-actions" style="justify-content:flex-end">
+            <td class="sticky-r col-actions"><div class="row-actions">
               <a class="row-action detail" href="scan-detail.html">詳細資訊</a>
               <span class="row-action danger" data-open="#delScan">刪除</span>
             </div></td>
           </tr>
           <tr>
             <td class="sticky-l">主機弱掃</td>
-            <td><span class="tag tag-info">初掃</span></td>
+            <td><span class="tag tag-gray">初掃</span></td>
             <td>2026/09/03 11:18</td>
             <td><span class="tag tag-success">已完成</span></td>
             <td><span class="tag tag-warning">待送出</span></td>
-            <td class="sticky-r"><div class="row-actions" style="justify-content:flex-end">
+            <td class="sticky-r col-actions"><div class="row-actions">
               <a class="row-action detail" href="scan-detail.html">詳細資訊</a>
               <span class="row-action danger" data-open="#delScan">刪除</span>
             </div></td>
           </tr>
           <tr>
             <td class="sticky-l">Web 弱掃</td>
-            <td><span class="tag tag-info">初掃</span></td>
+            <td><span class="tag tag-gray">初掃</span></td>
             <td>—</td>
             <td><span class="tag tag-info">掃描中</span></td>
             <td><span class="tag tag-gray">未開始</span></td>
-            <td class="sticky-r"><div class="row-actions" style="justify-content:flex-end">
-              <span class="row-action detail" style="color:var(--text-disable);cursor:default">詳細資訊</span>
+            <td class="sticky-r col-actions"><div class="row-actions">
+              <span class="row-action detail disabled" aria-disabled="true">詳細資訊</span>
               <span class="row-action danger" data-open="#delScan">刪除</span>
             </div></td>
           </tr>
           <tr>
             <td class="sticky-l">主機弱掃 · 補掃測試網段</td>
-            <td><span class="tag tag-info">初掃</span></td>
+            <td><span class="tag tag-gray">初掃</span></td>
             <td>2026/09/02 09:40</td>
             <td><span class="tag tag-danger">解析失敗</span></td>
             <td><span class="tag tag-gray">未開始</span></td>
-            <td class="sticky-r"><div class="row-actions" style="justify-content:flex-end">
+            <td class="sticky-r col-actions"><div class="row-actions">
               <span class="row-action action">重新解析</span>
               <span class="row-action danger" data-open="#delScan">刪除</span>
             </div></td>
@@ -126,9 +137,11 @@
       </table>
     </div>
     <div class="pagination">
+      <button class="page" disabled title="首頁" aria-label="首頁"><i class="fa-solid fa-angles-left"></i></button>
+      <button class="page" disabled title="上一頁" aria-label="上一頁"><i class="fa-solid fa-angle-left"></i></button>
       <button class="page current">1</button>
-      <button class="page"><i class="fa-solid fa-angle-right"></i></button>
-      <button class="page"><i class="fa-solid fa-angles-right"></i></button>
+      <button class="page" disabled title="下一頁" aria-label="下一頁"><i class="fa-solid fa-angle-right"></i></button>
+      <button class="page" disabled title="末頁" aria-label="末頁"><i class="fa-solid fa-angles-right"></i></button>
       <span class="jump">跳至
         <span class="mini-input">1 <i class="fa-solid fa-angle-down"></i></span>
         頁
@@ -166,10 +179,10 @@
   </div>
 </div>
 <div class="overlay" id="delScan">
-  <div class="modal" style="width:440px">
+  <div class="modal modal-confirm">
     <div class="modal-body">
-      <p style="font:var(--weight-semibold) var(--text-body);color:var(--tag-red-text)">確定要刪除這個掃描作業嗎？</p>
-      <p class="help">刪除後，這次掃描的弱點校對與已產生的報告草稿都會一併移除，無法復原。</p>
+      <p class="confirm-title is-danger">確定要刪除這個掃描作業嗎？</p>
+      <p>刪除後，這次掃描的弱點校對與已產生的報告草稿都會一併移除，無法復原。</p>
     </div>
     <div class="modal-footer">
       <button class="btn btn-secondary" data-close>取消</button>

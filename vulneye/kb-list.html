@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../assets/tokens.css">
 <link rel="stylesheet" href="../assets/kit.css">
 <script src="https://kit.fontawesome.com/ad292225f2.js" crossorigin="anonymous"></script>
-<style>.page-head h1{font:var(--weight-semibold) var(--text-subheading)}</style>
+<style>.page-count{display:flex;align-items:center;gap:var(--space-m)}</style>
 </head>
 <body data-page="kb">
 <main class="content" hidden>
@@ -24,6 +24,57 @@
       <button class="page-tab" data-panel="taxonomy">分類系統</button>
     </div>
     <section class="tab-panel" data-panel-id="items">
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <div class="input input-sm toolbar-search is-compact" title="弱點名稱、原始識別碼、說明或修補建議">
+            <input type="text" value="XSS" placeholder="關鍵字" aria-label="關鍵字">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </div>
+          <div class="view-toggle tone-toggle multi-select" data-field="風險等級" role="group" aria-label="風險等級">
+            <button type="button" class="btn btn-sm btn-secondary" data-view="risk-critical" data-tone="critical">緊急</button>
+            <button type="button" class="btn btn-sm btn-secondary" data-view="risk-danger" data-tone="danger">高</button>
+            <button type="button" class="btn btn-sm btn-secondary" data-view="risk-warning" data-tone="warning">中</button>
+            <button type="button" class="btn btn-sm btn-secondary" data-view="risk-success" data-tone="success">低</button>
+            <button type="button" class="btn btn-sm btn-secondary" data-view="risk-info" data-tone="info">資訊</button>
+          </div>
+          <div class="view-toggle multi-select" data-field="掃描工具" role="group" aria-label="掃描工具">
+            <button type="button" class="btn btn-sm btn-secondary" data-view="tool-acunetix">Acunetix</button>
+            <button type="button" class="btn btn-sm btn-secondary" data-view="tool-hcl">HCL AppScan</button>
+            <button type="button" class="btn btn-sm btn-secondary" data-view="tool-nessus">Nessus</button>
+          </div>
+          <div class="view-toggle deselectable" data-field="審閱狀態" role="group" aria-label="審閱狀態">
+            <button type="button" class="btn btn-sm btn-secondary" data-view="review-confirmed">已確認</button>
+            <button type="button" class="btn btn-sm btn-secondary" data-view="review-pending">待確認</button>
+          </div>
+          <span class="toolbar-sep"></span>
+          <div class="page-count">
+            <div class="filter-chips">
+              <span class="chip setting" data-field="每頁顯示">每頁顯示：10 筆 <i class="fa-solid fa-sort"></i>
+                <div class="chip-menu"><div class="current">10 筆</div><div>20 筆</div><div>50 筆</div><div>100 筆</div></div>
+              </span>
+            </div>
+            <span class="count-note">共 450 筆</span>
+          </div>
+        </div>
+        <div class="toolbar-actions">
+          <span class="tip" data-tip="匯出 Excel"><button class="btn btn-secondary btn-sm btn-icon" aria-label="匯出 Excel"><i class="fa-solid fa-download"></i></button></span>
+          <button class="btn btn-secondary btn-sm"><i class="fa-solid fa-upload"></i>匯入 xlsx</button>
+          <a class="btn btn-primary btn-sm" href="kb-editor.html"><i class="fa-solid fa-plus"></i>新增項目</a>
+        <span class="col-config">
+          <button class="btn btn-secondary btn-icon btn-sm col-config-btn" title="編輯顯示欄位" aria-label="編輯顯示欄位"><i class="fa-solid fa-sliders"></i></button>
+          <div class="col-menu">
+            <div class="hint">顯示欄位設定</div>
+            <label><input type="checkbox" data-col="0" checked><span>掃描工具</span></label>
+            <label><input type="checkbox" data-col="1" checked><span>原始識別碼</span></label>
+            <label class="locked"><input type="checkbox" checked disabled><span>風險名稱</span></label>
+            <label><input type="checkbox" data-col="3" checked><span>CVSS</span></label>
+            <label><input type="checkbox" data-col="4" checked><span>風險等級</span></label>
+            <label><input type="checkbox" data-col="5" checked><span>審閱狀態</span></label>
+            <label class="locked"><input type="checkbox" checked disabled><span>操作</span></label>
+          </div>
+        </span>
+        </div>
+      </div>
       <div class="dash-grid kb-stats" style="margin-top:0; margin-bottom:var(--space-m)">
         <div class="chart-card span-3">
           <div class="chart-head">
@@ -63,42 +114,6 @@
           </div>
         </div>
       </div>
-      <div class="toolbar">
-        <div class="toolbar-left">
-          <div class="input input-sm toolbar-search is-compact" title="弱點名稱、原始識別碼、說明或修補建議">
-            <input type="text" value="XSS" placeholder="關鍵字" aria-label="關鍵字">
-            <i class="fa-solid fa-magnifying-glass"></i>
-          </div>
-          <div class="view-toggle tone-toggle multi-select" data-field="風險等級" role="group" aria-label="風險等級">
-            <button type="button" class="btn btn-sm btn-secondary" data-view="risk-critical" data-tone="critical">緊急</button>
-            <button type="button" class="btn btn-sm btn-secondary" data-view="risk-danger" data-tone="danger">高</button>
-            <button type="button" class="btn btn-sm btn-secondary" data-view="risk-warning" data-tone="warning">中</button>
-            <button type="button" class="btn btn-sm btn-secondary" data-view="risk-success" data-tone="success">低</button>
-            <button type="button" class="btn btn-sm btn-secondary" data-view="risk-info" data-tone="info">資訊</button>
-          </div>
-          <div class="view-toggle tone-toggle multi-select" data-field="掃描工具" role="group" aria-label="掃描工具">
-            <button type="button" class="btn btn-sm btn-secondary" data-view="tool-acunetix" data-tone="neutral">Acunetix</button>
-            <button type="button" class="btn btn-sm btn-secondary" data-view="tool-hcl" data-tone="neutral">HCL AppScan</button>
-            <button type="button" class="btn btn-sm btn-secondary" data-view="tool-nessus" data-tone="neutral">Nessus</button>
-          </div>
-          <div class="view-toggle tone-toggle deselectable" data-field="審閱狀態" role="group" aria-label="審閱狀態">
-            <button type="button" class="btn btn-sm btn-secondary" data-view="review-confirmed" data-tone="neutral">已確認</button>
-            <button type="button" class="btn btn-sm btn-secondary" data-view="review-pending" data-tone="neutral">待確認</button>
-          </div>
-          <span class="toolbar-sep"></span>
-          <div class="filter-chips">
-            <span class="chip setting" data-field="每頁顯示">每頁顯示：10 筆 <i class="fa-solid fa-sort"></i>
-              <div class="chip-menu"><div class="current">10 筆</div><div>20 筆</div><div>50 筆</div><div>100 筆</div></div>
-            </span>
-          </div>
-          <span class="count-note">共 450 筆</span>
-        </div>
-        <div class="toolbar-actions">
-          <span class="tip" data-tip="匯出 Excel"><button class="btn btn-secondary btn-sm btn-icon" aria-label="匯出 Excel"><i class="fa-solid fa-download"></i></button></span>
-          <button class="btn btn-secondary btn-sm"><i class="fa-solid fa-upload"></i>匯入 xlsx</button>
-          <a class="btn btn-primary btn-sm" href="kb-editor.html"><i class="fa-solid fa-plus"></i>新增項目</a>
-        </div>
-      </div>
       <div class="table cols-fixed">
         <table>
           <colgroup><col style="width:104px"><col style="width:240px"><col><col style="width:92px"><col style="width:104px"><col style="width:104px"><col style="width:96px"></colgroup>
@@ -106,9 +121,9 @@
             <tr>
               <th>掃描工具 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i>
                 <div class="col-menu"><div class="hint">欄位篩選</div>
-                  <label><input type="checkbox"><span>Acunetix</span></label>
-                  <label><input type="checkbox"><span>HCL AppScan</span></label>
-                  <label><input type="checkbox"><span>Nessus</span></label>
+                  <label><input type="checkbox" checked><span>Acunetix</span></label>
+                  <label><input type="checkbox" checked><span>HCL AppScan</span></label>
+                  <label><input type="checkbox" checked><span>Nessus</span></label>
                 </div>
               </th>
               <th>原始識別碼 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入原始識別碼關鍵字"></div></th>
@@ -116,9 +131,9 @@
                 <div class="col-menu"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入風險名稱關鍵字"></div>
               </th>
               <th class="num-col">CVSS <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入CVSS關鍵字"></div></th>
-              <th>風險等級 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">欄位篩選</div><label><input type="checkbox"><span>緊急</span></label><label><input type="checkbox"><span>高</span></label><label><input type="checkbox"><span>中</span></label><label><input type="checkbox"><span>低</span></label><label><input type="checkbox"><span>資訊</span></label></div></th>
-              <th>審閱狀態 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">欄位篩選</div><label><input type="checkbox"><span>已確認</span></label><label><input type="checkbox"><span>待確認</span></label></div></th>
-              <th style="text-align:right">操作</th>
+              <th>風險等級 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">欄位篩選</div><label><input type="checkbox" checked><span>緊急</span></label><label><input type="checkbox" checked><span>高</span></label><label><input type="checkbox" checked><span>中</span></label><label><input type="checkbox" checked><span>低</span></label><label><input type="checkbox" checked><span>資訊</span></label></div></th>
+              <th>審閱狀態 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">欄位篩選</div><label><input type="checkbox" checked><span>已確認</span></label><label><input type="checkbox" checked><span>待確認</span></label></div></th>
+              <th class="col-actions">操作</th>
             </tr>
           </thead>
           <tbody>
@@ -128,7 +143,7 @@
               <td>Reflected Cross-Site Scripting</td>
               <td class="num-col">—</td><td><span class="tag tag-info">資訊</span></td>
               <td><span class="tag tag-success">已確認</span></td>
-              <td><div class="row-actions" style="justify-content:flex-end"><a class="row-action detail" href="kb-editor.html">詳細資訊</a></div></td>
+              <td class="col-actions"><div class="row-actions"><a class="row-action detail" href="kb-editor.html">詳細資訊</a></div></td>
             </tr>
             <tr>
               <td>Nessus</td>
@@ -136,7 +151,7 @@
               <td>DNS Hostname Disclosure</td>
               <td class="num-col">—</td><td><span class="tag tag-info">資訊</span></td>
               <td><span class="tag tag-gray">待確認</span></td>
-              <td><div class="row-actions" style="justify-content:flex-end"><a class="row-action detail" href="kb-editor.html">詳細資訊</a></div></td>
+              <td class="col-actions"><div class="row-actions"><a class="row-action detail" href="kb-editor.html">詳細資訊</a></div></td>
             </tr>
             <tr>
               <td>Nessus</td>
@@ -144,7 +159,7 @@
               <td>Outdated Database Engine Version</td>
               <td class="num-col">10.0</td><td><span class="tag tag-critical">緊急</span></td>
               <td><span class="tag tag-gray">待確認</span></td>
-              <td><div class="row-actions" style="justify-content:flex-end"><a class="row-action detail" href="kb-editor.html">詳細資訊</a></div></td>
+              <td class="col-actions"><div class="row-actions"><a class="row-action detail" href="kb-editor.html">詳細資訊</a></div></td>
             </tr>
             <tr>
               <td>Acunetix</td>
@@ -152,7 +167,7 @@
               <td>Debug Mode Enabled</td>
               <td class="num-col">—</td><td><span class="tag tag-success">低</span></td>
               <td><span class="tag tag-success">已確認</span></td>
-              <td><div class="row-actions" style="justify-content:flex-end"><a class="row-action detail" href="kb-editor.html">詳細資訊</a></div></td>
+              <td class="col-actions"><div class="row-actions"><a class="row-action detail" href="kb-editor.html">詳細資訊</a></div></td>
             </tr>
             <tr>
               <td>Acunetix</td>
@@ -160,7 +175,7 @@
               <td>Template Injection in Front-end Framework</td>
               <td class="num-col">—</td><td><span class="tag tag-danger">高</span></td>
               <td><span class="tag tag-success">已確認</span></td>
-              <td><div class="row-actions" style="justify-content:flex-end"><a class="row-action detail" href="kb-editor.html">詳細資訊</a></div></td>
+              <td class="col-actions"><div class="row-actions"><a class="row-action detail" href="kb-editor.html">詳細資訊</a></div></td>
             </tr>
             <tr>
               <td>Nessus</td>
@@ -168,15 +183,17 @@
               <td>Mail Service Parsing Error</td>
               <td class="num-col">—</td><td><span class="tag tag-info">資訊</span></td>
               <td><span class="tag tag-success">已確認</span></td>
-              <td><div class="row-actions" style="justify-content:flex-end"><a class="row-action detail" href="kb-editor.html">詳細資訊</a></div></td>
+              <td class="col-actions"><div class="row-actions"><a class="row-action detail" href="kb-editor.html">詳細資訊</a></div></td>
             </tr>
           </tbody>
         </table>
       </div>
       <div class="pagination">
+        <button class="page" disabled title="首頁" aria-label="首頁"><i class="fa-solid fa-angles-left"></i></button>
+        <button class="page" disabled title="上一頁" aria-label="上一頁"><i class="fa-solid fa-angle-left"></i></button>
         <button class="page current">1</button><button class="page">2</button><button class="page">3</button>
-        <button class="page"><i class="fa-solid fa-angle-right"></i></button>
-        <button class="page"><i class="fa-solid fa-angles-right"></i></button>
+        <button class="page" title="下一頁" aria-label="下一頁"><i class="fa-solid fa-angle-right"></i></button>
+        <button class="page" title="末頁" aria-label="末頁"><i class="fa-solid fa-angles-right"></i></button>
         <span class="jump">跳至 <span class="mini-input">1 <i class="fa-solid fa-angle-down"></i></span> 頁</span>
       </div>
     </section>
