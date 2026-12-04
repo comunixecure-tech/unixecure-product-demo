@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RAVEN｜風險處置紀錄</title>
+<title>RAVEN｜風險處置記錄</title>
 <link rel="stylesheet" href="../assets/tokens.css">
 <link rel="stylesheet" href="../assets/kit.css">
 <script src="https://kit.fontawesome.com/ad292225f2.js" crossorigin="anonymous"></script>
@@ -14,7 +14,7 @@
 <main class="content" hidden>
   <div class="sheet">
     <div class="page-head">
-      <div class="page-head-row"><h1>風險處置紀錄</h1></div>
+      <div class="page-head-row"><h1>風險處置記錄</h1></div>
     </div>
     <div class="toolbar">
       <div class="toolbar-left">
@@ -42,7 +42,7 @@
 <div class="overlay" id="revokeModal">
   <div class="modal modal-confirm">
     <div class="modal-body">
-      <p class="confirm-title is-danger">確定要撤銷這筆紀錄嗎？</p>
+      <p class="confirm-title is-danger">確定要撤銷這筆記錄嗎？</p>
       <p id="revokeText"></p>
     </div>
     <div class="modal-footer">
@@ -58,6 +58,6 @@
 <script src="../assets/kit.js"></script>
 <script src="risk-data.js"></script>
 <script src="risk-table.js"></script>
-<script>let revoking,toastTimer;const revokeText=l=>`${l.no} 的 ${l.ids.length} 筆弱點會回到待處置`;function toast(msg){document.querySelector("#toastText").textContent=msg;document.querySelector("#toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>document.querySelector("#toast").hidden=true,5e3)}const flashed=new URLSearchParams(location.search).get("new");const rows=()=>[...logs].reverse().map(l=>{const ds=logDevices(l);return{...l,l,device:ds.length>1?`${ds[0]} 等 ${ds.length} 台`:ds[0],count:l.ids.length,soft:uniq(logVulns(l),"software"),status:logStatus(l)}});const view=listTable({root:"#logTable",rows,unit:"筆紀錄",pager:"#pager",count:"#countNote",chip:"#sizeChip",colMenu:"#colMenu",empty:"沒有符合條件的紀錄",flash:x=>x.no===flashed,cols:[{key:"no",label:"紀錄編號",w:140,filter:"kw",locked:true,cls:"sticky-l"},{key:"device",label:"裝置",w:170,filter:"kw"},{key:"count",label:"弱點筆數",w:120,filter:"kw",num:true},{key:"soft",label:"影響軟體",w:120,filter:"kw",num:true},{key:"date",label:"接受日期",w:130,filter:"kw",text:x=>slash(x.date),html:x=>slash(x.date)},{key:"reason",label:"接受原因",w:180,filter:"enum"},{key:"note",label:"說明",w:200,filter:"kw"},{key:"expiry",label:"有效期限",w:200,filter:"kw",text:x=>slash(x.expiry),html:x=>logExpiry(x.l)},{key:"user",label:"操作人",w:110,filter:"enum"},{key:"status",label:"狀態",w:110,filter:"enum",html:x=>statusTag(x.status)},{key:"op",label:"操作",w:140,locked:true,cls:"sticky-r",html:x=>`<div class="row-actions"><a class="row-action detail" href="risk-record.html?no=${x.no}">詳細資訊</a>${x.status==="有效"?`<a class="row-action danger" data-open="#revokeModal" data-revoke="${x.no}">撤銷</a>`:""}</div>`}]});document.addEventListener("click",e=>{const b=e.target.closest("[data-revoke]");if(!b)return;revoking=logs.find(l=>l.no===b.dataset.revoke);document.querySelector("#revokeText").textContent=revokeText(revoking)});document.querySelector("#revokeBtn").onclick=()=>{revokeLog(revoking);document.querySelector("#revokeModal").classList.remove("open");view.render();toast(`已撤銷 ${revoking.no}`)};</script>
+<script>let revoking,toastTimer;const revokeText=l=>`${l.no} 的 ${l.ids.length} 筆弱點會回到待處置`;function toast(msg){document.querySelector("#toastText").textContent=msg;document.querySelector("#toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>document.querySelector("#toast").hidden=true,5e3)}const flashed=new URLSearchParams(location.search).get("new");const rows=()=>[...logs].reverse().map(l=>{const ds=logDevices(l);return{...l,l,device:ds.length>1?`${ds[0]} 等 ${ds.length} 台`:ds[0],count:l.ids.length,soft:uniq(logVulns(l),"software"),status:logStatus(l)}});const view=listTable({root:"#logTable",rows,unit:"筆記錄",pager:"#pager",count:"#countNote",chip:"#sizeChip",colMenu:"#colMenu",empty:"沒有符合條件的記錄",flash:x=>x.no===flashed,cols:[{key:"no",label:"記錄編號",w:140,filter:"kw",locked:true,cls:"sticky-l"},{key:"device",label:"裝置",w:170,filter:"kw"},{key:"count",label:"弱點筆數",w:120,filter:"kw",num:true},{key:"soft",label:"影響軟體",w:120,filter:"kw",num:true},{key:"date",label:"接受日期",w:130,filter:"kw",text:x=>slash(x.date),html:x=>slash(x.date)},{key:"reason",label:"接受原因",w:180,filter:"enum"},{key:"note",label:"說明",w:200,filter:"kw"},{key:"expiry",label:"有效期限",w:200,filter:"kw",text:x=>slash(x.expiry),html:x=>logExpiry(x.l)},{key:"user",label:"操作人",w:110,filter:"enum"},{key:"status",label:"狀態",w:110,filter:"enum",html:x=>statusTag(x.status)},{key:"op",label:"操作",w:140,locked:true,cls:"sticky-r",html:x=>`<div class="row-actions"><a class="row-action detail" href="risk-record.html?no=${x.no}">詳細資訊</a>${x.status==="有效"?`<a class="row-action danger" data-open="#revokeModal" data-revoke="${x.no}">撤銷</a>`:""}</div>`}]});document.addEventListener("click",e=>{const b=e.target.closest("[data-revoke]");if(!b)return;revoking=logs.find(l=>l.no===b.dataset.revoke);document.querySelector("#revokeText").textContent=revokeText(revoking)});document.querySelector("#revokeBtn").onclick=()=>{revokeLog(revoking);document.querySelector("#revokeModal").classList.remove("open");view.render();toast(`已撤銷 ${revoking.no}`)};</script>
 </body>
 </html>
