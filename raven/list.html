@@ -117,13 +117,31 @@
           </tr>
           <tr class="subrow collapsed" data-child="g1">
             <td colspan="7">
-              <div class="subrow-body">
-                <dl class="def-list cols-2">
-                  <dt>條件 1</dt><dd>含 KEV 標記（CISA KEV）＝ 是</dd>
-                  <dt>條件 2</dt><dd>EPSS 分數（FIRST EPSS）≥ 88%</dd>
-                  <dt>條件關係</dt><dd>全部符合</dd>
-                  <dt>最後修改</dt><dd>2026/11/20 14:05</dd>
-                </dl>
+              <div class="subtable">
+                <table>
+                  <thead>
+                    <tr>
+                      <th class="cb-cell"></th>
+                      <th>條件名稱 <i class="fa-solid fa-sort"></i></th>
+                      <th>資料來源 <i class="fa-solid fa-sort"></i></th>
+                      <th>比較</th>
+                      <th>門檻</th>
+                      <th class="col-actions">操作</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="cb-cell"><input type="checkbox" class="row-cb"></td>
+                      <td>含 KEV 標記</td><td>CISA KEV</td><td>=</td><td>是</td>
+                      <td class="col-actions"><div class="row-actions"><a class="row-action action" href="edit.html">編輯</a><span class="row-action danger">刪除</span></div></td>
+                    </tr>
+                    <tr>
+                      <td class="cb-cell"><input type="checkbox" class="row-cb"></td>
+                      <td>EPSS 分數</td><td>FIRST EPSS</td><td>≥</td><td>88%</td>
+                      <td class="col-actions"><div class="row-actions"><a class="row-action action" href="edit.html">編輯</a><span class="row-action danger">刪除</span></div></td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
             </td>
           </tr>
