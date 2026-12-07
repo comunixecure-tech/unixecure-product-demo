@@ -16,9 +16,6 @@
     <div class="page-head">
       <div class="page-head-row">
         <h1>風險處置管理</h1>
-        <div class="page-head-actions">
-          <button class="btn btn-primary" id="goBtn" disabled>設定接受條件</button>
-        </div>
       </div>
       <p class="page-desc">接受風險僅套用已選定的「當下已知」弱點記錄，未來新增的弱點不會自動接受</p>
     </div>
@@ -46,6 +43,7 @@
         <span class="count-note" id="countNote"></span>
       </div>
       <div class="toolbar-actions">
+        <span class="tip tip-if-disabled" data-tip="先勾選要接受風險的弱點"><button class="btn btn-primary btn-sm" id="goBtn" disabled>設定接受條件</button></span>
         <div class="view-toggle" id="groupToggle">
           <button class="btn btn-sm btn-primary" data-group="device">依裝置</button>
           <button class="btn btn-sm btn-secondary" data-group="software">依軟體</button>
