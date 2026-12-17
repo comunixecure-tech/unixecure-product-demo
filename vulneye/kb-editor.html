@@ -78,7 +78,7 @@
               </tr>
               <tr>
                 <td class="sticky-l">V2</td>
-                <td><span class="ver-cell" data-lang="繁中" data-ver="V2" data-nickname="審閱版" data-modified="2026/08/28 14:30" data-editor="王小華"><span class="ver-cell-label">V2</span><span class="ver-tag-default tag tag-success" style="padding:0 var(--space-xxs)">預設</span><i class="fa-solid fa-star icon-star" data-act="default" role="button" title="設為預設" aria-label="設為預設"></i><i class="fa-solid fa-trash icon-trash" data-act="delete" role="button" title="刪除" aria-label="刪除"></i></span></td>
+                <td><span class="ver-cell" data-lang="繁中" data-ver="V2" data-delivered="1" data-nickname="審閱版" data-modified="2026/08/28 14:30" data-editor="王小華"><span class="ver-cell-label">V2</span><span class="ver-tag-default tag tag-success" style="padding:0 var(--space-xxs)">預設</span><i class="fa-solid fa-star icon-star" data-act="default" role="button" title="設為預設" aria-label="設為預設"></i><i class="fa-solid fa-trash icon-trash" data-act="delete" role="button" title="刪除" aria-label="刪除"></i></span></td>
                 <td><span class="ver-cell add"><i class="fa-solid fa-plus"></i>新增版本</span></td>
                 <td><span class="ver-cell" data-lang="日文" data-ver="V2" data-nickname="正式版" data-modified="2026/08/30 17:05" data-editor="山田花子"><span class="ver-cell-label">V2</span><span class="ver-tag-default tag tag-success" style="padding:0 var(--space-xxs)">預設</span><i class="fa-solid fa-star icon-star" data-act="default" role="button" title="設為預設" aria-label="設為預設"></i><i class="fa-solid fa-trash icon-trash" data-act="delete" role="button" title="刪除" aria-label="刪除"></i></span></td>
                 <td class="sticky-r">—</td>
@@ -98,6 +98,7 @@
           <dt>目前版本</dt><dd id="verBasicInfo-current">繁中 · V3</dd>
           <dt>最後修訂</dt><dd id="verBasicInfo-modified">2026/09/04 16:01</dd>
           <dt>最後編輯者</dt><dd id="verBasicInfo-editor">王小華</dd>
+          <dt>交付使用</dt><dd id="verBasicInfo-delivered">尚未用於交付報告</dd>
         </dl>
       </div>
       <div class="section">
@@ -140,13 +141,17 @@
             <dt>弱點名稱</dt><dd class="token-list"><span class="token">{vuln_title}</span></dd>
             <dt>IP:Port</dt><dd class="token-list"><span class="token">{host_port}</span></dd>
             <dt>嚴重程度</dt><dd class="token-list"><span class="token">{severity}</span></dd>
-            <dt>所有受影響主機</dt><dd class="token-list"><span class="token">{hosts}</span></dd>
+            <dt>所有受影響 IP</dt><dd class="token-list"><span class="token">{ips}</span></dd>
+            <dt>所有連接埠</dt><dd class="token-list"><span class="token">{ports}</span></dd>
+            <dt>所有 IP:Port</dt><dd class="token-list"><span class="token">{ip_ports}</span></dd>
+            <dt>所有網址</dt><dd class="token-list"><span class="token">{urls}</span></dd>
             <dt>CVSS 分數</dt><dd class="token-list"><span class="token">{cvss}</span></dd>
             <dt>受影響主機數</dt><dd class="token-list"><span class="token">{host_count}</span></dd>
             <dt>CVE 編號</dt><dd class="token-list"><span class="token">{cve}</span></dd>
             <dt>發生位置數</dt><dd class="token-list"><span class="token">{occurrence_count}</span></dd>
             <dt>掃描工具</dt><dd class="token-list"><span class="token">{scanner}</span></dd>
           </dl>
+          <p class="help" style="margin-top:var(--space-xs)">{ips}、{ports}、{ip_ports}、{urls} 會去除重複，最多列 50 項，超過時註明實際數量</p>
         </div>
       </div>
       </div>
@@ -197,13 +202,35 @@
       <div class="right">
         <button class="btn btn-secondary"><i class="fa-solid fa-check"></i>標示為已確認</button>
         <div class="tab-panel content-actions" data-panel-id="content" hidden>
-          <button class="btn btn-secondary">另存新版</button>
-          <button class="btn btn-primary">儲存</button>
+          <button class="btn btn-primary" data-open="#saveVersion">儲存</button>
         </div>
       </div>
     </div>
   </div>
 </main>
+<div class="overlay" id="saveVersion">
+  <div class="modal">
+    <div class="modal-header">儲存版本</div>
+    <div class="modal-body">
+      <div class="field">
+        <label>修訂原因 <span class="req">*</span></label>
+        <textarea class="input" id="saveReason" rows="3" placeholder="為什麼要改這個版本，會留在修訂紀錄"></textarea>
+      </div>
+      <div class="field">
+        <label>儲存方式 <span class="req">*</span></label>
+        <div class="choice-group">
+          <label class="radio-row" id="saveModeReviseRow"><input type="radio" name="saveMode" value="revise" checked> 修訂目前版本</label>
+          <label class="radio-row"><input type="radio" name="saveMode" value="new"> 新增為新版本</label>
+        </div>
+        <p class="help" id="saveModeHelp" hidden>這個版本已用於交付報告，只能新增為新版本</p>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" data-close>取消</button>
+      <button class="btn btn-primary" id="saveVersionOk" data-close disabled>儲存</button>
+    </div>
+  </div>
+</div>
 <div class="overlay" id="delVersion">
   <div class="modal modal-confirm">
     <div class="modal-body">
@@ -218,6 +245,6 @@
 </div>
 <script src="scan-shell.js"></script>
 <script src="../assets/kit.js"></script>
-<script>(function(){var table=document.querySelector("#verBasicInfo").closest(".section").querySelector("table");var nickField=document.getElementById("verNicknameField");var nickInput=nickField.querySelector("input");var pendingDel=null;document.getElementById("verDelConfirm").addEventListener("click",function(){if(pendingDel)pendingDel.closest("td").innerHTML='<span class="ver-cell add"><i class="fa-solid fa-plus"></i>新增版本</span>';pendingDel=null});function getNicknames(cell){return(cell.dataset.nickname||"").split(",").map(function(s){return s.trim()}).filter(Boolean)}function renderCellLabel(cell){var label=cell.querySelector(".ver-cell-label");if(label)label.textContent=cell.dataset.ver;cell.querySelectorAll(".ver-cell-nick").forEach(function(t){t.remove()});var anchor=label;getNicknames(cell).forEach(function(name){var tag=document.createElement("span");tag.className="tag tag-gray ver-cell-nick";tag.textContent=name;anchor.insertAdjacentElement("afterend",tag);anchor=tag})}function renderNicknameField(cell){nickField.querySelectorAll(".tag").forEach(function(t){t.remove()});getNicknames(cell).forEach(function(name){var tag=document.createElement("span");tag.className="tag tag-gray";tag.innerHTML=name+' <i class="fa-solid fa-circle-xmark" data-remove></i>';nickField.insertBefore(tag,nickInput)})}function setNicknames(cell,names){cell.dataset.nickname=names.join(",");renderCellLabel(cell);if(cell.classList.contains("viewing")){document.getElementById("verBasicInfo-current").textContent=cell.dataset.lang+" · "+cell.dataset.ver+(names.length?" "+names.join("、"):"")}}function setViewing(cell){table.querySelectorAll(".ver-cell.viewing").forEach(function(c){c.classList.remove("viewing")});cell.classList.add("viewing");document.getElementById("verBasicInfo-current").textContent=cell.dataset.lang+" · "+cell.dataset.ver+(cell.dataset.nickname?" "+getNicknames(cell).join("、"):"");document.getElementById("verBasicInfo-modified").textContent=cell.dataset.modified;document.getElementById("verBasicInfo-editor").textContent=cell.dataset.editor;renderNicknameField(cell)}function setDefault(cell){var lang=cell.dataset.lang;table.querySelectorAll('.ver-cell[data-lang="'+lang+'"]').forEach(function(c){c.classList.remove("is-default")});cell.classList.add("is-default")}table.querySelectorAll(".ver-cell:not(.add)").forEach(function(cell){cell.addEventListener("click",function(e){var icon=e.target.closest("[data-act]");if(icon){e.stopPropagation();if(icon.dataset.act==="default")setDefault(cell);if(icon.dataset.act==="delete"){pendingDel=cell;document.getElementById("verDelName").textContent=cell.dataset.lang+" "+cell.dataset.ver;document.getElementById("delVersion").classList.add("open")}return}setViewing(cell)})});nickInput.addEventListener("keydown",function(e){if(e.key!=="Enter"||!this.value.trim())return;e.preventDefault();var cell=table.querySelector(".ver-cell.viewing");if(!cell)return;var names=getNicknames(cell);names.push(this.value.trim());setNicknames(cell,names);this.value="";renderNicknameField(cell)});nickField.addEventListener("click",function(e){var btn=e.target.closest("[data-remove]");if(!btn)return;var cell=table.querySelector(".ver-cell.viewing");if(!cell)return;var name=btn.closest(".tag").textContent.trim();setNicknames(cell,getNicknames(cell).filter(function(n){return n!==name}));renderNicknameField(cell)});table.querySelectorAll(".ver-cell:not(.add)").forEach(renderCellLabel);var initialCell=table.querySelector(".ver-cell.viewing");if(initialCell)renderNicknameField(initialCell)})();</script>
+<script>(function(){var table=document.querySelector("#verBasicInfo").closest(".section").querySelector("table");var nickField=document.getElementById("verNicknameField");var nickInput=nickField.querySelector("input");var pendingDel=null;document.getElementById("verDelConfirm").addEventListener("click",function(){if(pendingDel)pendingDel.closest("td").innerHTML='<span class="ver-cell add"><i class="fa-solid fa-plus"></i>新增版本</span>';pendingDel=null});function getNicknames(cell){return(cell.dataset.nickname||"").split(",").map(function(s){return s.trim()}).filter(Boolean)}function renderCellLabel(cell){var label=cell.querySelector(".ver-cell-label");if(label)label.textContent=cell.dataset.ver;cell.querySelectorAll(".ver-cell-nick").forEach(function(t){t.remove()});var anchor=label;getNicknames(cell).forEach(function(name){var tag=document.createElement("span");tag.className="tag tag-gray ver-cell-nick";tag.textContent=name;anchor.insertAdjacentElement("afterend",tag);anchor=tag})}function renderNicknameField(cell){nickField.querySelectorAll(".tag").forEach(function(t){t.remove()});getNicknames(cell).forEach(function(name){var tag=document.createElement("span");tag.className="tag tag-gray";tag.innerHTML=name+' <i class="fa-solid fa-circle-xmark" data-remove></i>';nickField.insertBefore(tag,nickInput)})}function setNicknames(cell,names){cell.dataset.nickname=names.join(",");renderCellLabel(cell);if(cell.classList.contains("viewing")){document.getElementById("verBasicInfo-current").textContent=cell.dataset.lang+" · "+cell.dataset.ver+(names.length?" "+names.join("、"):"")}}function setViewing(cell){table.querySelectorAll(".ver-cell.viewing").forEach(function(c){c.classList.remove("viewing")});cell.classList.add("viewing");document.getElementById("verBasicInfo-current").textContent=cell.dataset.lang+" · "+cell.dataset.ver+(cell.dataset.nickname?" "+getNicknames(cell).join("、"):"");document.getElementById("verBasicInfo-modified").textContent=cell.dataset.modified;document.getElementById("verBasicInfo-editor").textContent=cell.dataset.editor;document.getElementById("verBasicInfo-delivered").textContent=cell.dataset.delivered?"已用於 "+cell.dataset.delivered+" 份交付報告":"尚未用於交付報告";renderNicknameField(cell)}function setDefault(cell){var lang=cell.dataset.lang;table.querySelectorAll('.ver-cell[data-lang="'+lang+'"]').forEach(function(c){c.classList.remove("is-default")});cell.classList.add("is-default")}table.querySelectorAll(".ver-cell:not(.add)").forEach(function(cell){cell.addEventListener("click",function(e){var icon=e.target.closest("[data-act]");if(icon){e.stopPropagation();if(icon.dataset.act==="default")setDefault(cell);if(icon.dataset.act==="delete"){pendingDel=cell;document.getElementById("verDelName").textContent=cell.dataset.lang+" "+cell.dataset.ver;document.getElementById("delVersion").classList.add("open")}return}setViewing(cell)})});nickInput.addEventListener("keydown",function(e){if(e.key!=="Enter"||!this.value.trim())return;e.preventDefault();var cell=table.querySelector(".ver-cell.viewing");if(!cell)return;var names=getNicknames(cell);names.push(this.value.trim());setNicknames(cell,names);this.value="";renderNicknameField(cell)});nickField.addEventListener("click",function(e){var btn=e.target.closest("[data-remove]");if(!btn)return;var cell=table.querySelector(".ver-cell.viewing");if(!cell)return;var name=btn.closest(".tag").textContent.trim();setNicknames(cell,getNicknames(cell).filter(function(n){return n!==name}));renderNicknameField(cell)});var saveReason=document.getElementById("saveReason");var saveOk=document.getElementById("saveVersionOk");function syncSaveOk(){saveOk.disabled=!saveReason.value.trim()}saveReason.addEventListener("input",syncSaveOk);document.querySelector('[data-open="#saveVersion"]').addEventListener("click",function(){var cell=table.querySelector(".ver-cell.viewing");var locked=!!(cell&&cell.dataset.delivered);var revise=document.querySelector('#saveVersion input[value="revise"]');var neu=document.querySelector('#saveVersion input[value="new"]');revise.disabled=locked;document.getElementById("saveModeReviseRow").classList.toggle("is-disabled",locked);document.getElementById("saveModeHelp").hidden=!locked;revise.checked=!locked;neu.checked=locked;saveReason.value="";syncSaveOk()});table.querySelectorAll(".ver-cell:not(.add)").forEach(renderCellLabel);var initialCell=table.querySelector(".ver-cell.viewing");if(initialCell)renderNicknameField(initialCell)})();</script>
 </body>
 </html>

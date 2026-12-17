@@ -22,11 +22,11 @@
       <div class="toolbar-left">
         <div class="view-toggle deselectable" id="typeToggle" data-view-group="scan-type" role="group" aria-label="檢測類型">
           <button type="button" class="btn btn-sm btn-secondary" data-view="host">主機弱掃</button>
-          <button type="button" class="btn btn-sm btn-secondary" data-view="web">Web 弱掃</button>
+          <button type="button" class="btn btn-sm btn-secondary" data-view="web">網頁弱掃</button>
         </div>
         <div class="view-toggle tone-toggle multi-select" id="statusToggle" data-view-group="scan-status" role="group" aria-label="狀態">
           <button type="button" class="btn btn-sm btn-secondary" data-view="done" data-tone="success">已完成</button>
-          <button type="button" class="btn btn-sm btn-secondary" data-view="running" data-tone="info">掃描中</button>
+          <button type="button" class="btn btn-sm btn-secondary" data-view="running" data-tone="info">解析中</button>
           <button type="button" class="btn btn-sm btn-secondary" data-view="failed" data-tone="danger">失敗</button>
         </div>
         <span class="toolbar-sep"></span>
@@ -83,7 +83,7 @@
               </div>
             </th>
             <th>完成時間 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">關鍵字篩選</div><input class="kw" type="text" placeholder="輸入完成時間關鍵字"></div></th>
-            <th>掃描狀態 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">欄位篩選</div><label><input type="checkbox" checked><span>已完成</span></label><label><input type="checkbox" checked><span>掃描中</span></label><label><input type="checkbox" checked><span>解析失敗</span></label></div></th>
+            <th>掃描狀態 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">欄位篩選</div><label><input type="checkbox" checked><span>已完成</span></label><label><input type="checkbox" checked><span>解析中</span></label><label><input type="checkbox" checked><span>解析失敗</span></label></div></th>
             <th>報告狀態 <i class="fa-solid fa-sort"></i><i class="fa-solid fa-filter"></i><div class="col-menu"><div class="hint">欄位篩選</div><label><input type="checkbox" checked><span>未開始</span></label><label><input type="checkbox" checked><span>潤飾中</span></label><label><input type="checkbox" checked><span>待送出</span></label></div></th>
             <th class="sticky-r col-actions">操作</th>
           </tr>
@@ -112,10 +112,10 @@
             </div></td>
           </tr>
           <tr>
-            <td class="sticky-l">Web 弱掃</td>
+            <td class="sticky-l">網頁弱掃</td>
             <td><span class="tag tag-gray">初掃</span></td>
             <td>—</td>
-            <td><span class="tag tag-info">掃描中</span></td>
+            <td><span class="tag tag-info">解析中</span></td>
             <td><span class="tag tag-gray">未開始</span></td>
             <td class="sticky-r col-actions"><div class="row-actions">
               <span class="row-action detail disabled" aria-disabled="true">詳細資訊</span>
@@ -155,21 +155,32 @@
     <div class="modal-body">
       <div class="field">
         <label>檢測類型 <span class="req">*</span></label>
-        <div class="selector"><span>主機弱掃</span><i class="fa-solid fa-angle-down"></i></div>
+        <div class="selector"><span>主機弱掃</span><i class="fa-solid fa-angle-down"></i>
+          <div class="dropdown"><div class="dropdown-option current">主機弱掃</div><div class="dropdown-option">網頁弱掃</div></div>
+        </div>
       </div>
       <div class="field">
-        <label>掃描階段 <span class="req">*</span></label>
-        <div class="choice-group">
-          <label class="radio-row"><input type="radio" name="stage" checked> 初掃</label>
-          <label class="radio-row"><input type="radio" name="stage"> 複掃</label>
+        <label>掃描工具 <span class="req">*</span></label>
+        <div class="selector"><span>Nessus</span><i class="fa-solid fa-angle-down"></i>
+          <div class="dropdown"><div class="dropdown-option current">Nessus</div><div class="dropdown-option">Acunetix</div><div class="dropdown-option">HCL AppScan</div></div>
         </div>
+      </div>
+      <div class="field">
+        <label>掃描階段</label>
+        <p style="margin:0">複掃（第 2 次）</p>
+        <p class="help">依合約檢測次數自動判定，不能手動修改</p>
       </div>
       <div class="field">
         <label>來源檔 <span class="req">*</span></label>
         <div class="card" style="text-align:center;padding:var(--space-xl);border-style:dashed">
           <i class="fa-solid fa-file-arrow-up" style="font-size:24px;color:var(--text-disable)"></i>
-          <p class="help" style="margin-top:var(--space-xs)">拖曳 Nessus / Acunetix 匯出檔到這裡，或點擊選擇（.xlsx / .html / .csv）</p>
+          <p class="help" style="margin-top:var(--space-xs)">拖曳 Nessus / Acunetix / AppScan 匯出檔到這裡，或點擊選擇（.xlsx / .html / .csv）</p>
         </div>
+      </div>
+      <div class="field">
+        <label>主機清單 <span class="req">*</span></label>
+        <div><button class="btn btn-secondary btn-sm" type="button"><i class="fa-solid fa-file-arrow-up"></i>選擇檔案</button></div>
+        <p class="help">主機弱掃要另外上傳主機清單（.xlsx），用來核對掃描範圍</p>
       </div>
     </div>
     <div class="modal-footer">
