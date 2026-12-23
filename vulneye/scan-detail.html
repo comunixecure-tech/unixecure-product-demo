@@ -100,21 +100,23 @@
             </div>
             <div class="tab-panel" data-tab-group="proof-scope" data-panel-id="in">
               <div class="chart-donut-wrap is-corner">
-                <div class="chart-donut" style="background:conic-gradient(var(--success-500) 0 1.5%, var(--gray-300) 1.5% 100%)"></div>
+                <div class="chart-donut" style="background:conic-gradient(var(--success-500) 0 1.4%, var(--gray-300) 1.4% 98.6%, var(--info-500) 98.6% 100%)"></div>
                 <div class="chart-legend">
                   <span class="lg"><span class="dot" style="background:var(--success-500)"></span>已校對 <span class="val">1</span></span>
                   <span class="lg"><span class="dot" style="background:var(--gray-300)"></span>未校對 <span class="val">67</span></span>
+                  <span class="lg"><span class="dot" style="background:var(--info-500)"></span>已修復 <span class="val">1</span></span>
                 </div>
                 <div class="chart-rate">待補 61 筆缺補充內容</div>
               </div>
             </div>
             <div class="tab-panel" data-tab-group="proof-scope" data-panel-id="all" hidden>
               <div class="chart-donut-wrap is-corner">
-                <div class="chart-donut" style="background:conic-gradient(var(--success-500) 0 1.4%, var(--gray-300) 1.4% 95.8%, var(--gray-500) 95.8% 100%)"></div>
+                <div class="chart-donut" style="background:conic-gradient(var(--success-500) 0 1.4%, var(--gray-300) 1.4% 94.4%, var(--gray-500) 94.4% 98.6%, var(--info-500) 98.6% 100%)"></div>
                 <div class="chart-legend">
                   <span class="lg"><span class="dot" style="background:var(--success-500)"></span>已校對 <span class="val">1</span></span>
                   <span class="lg"><span class="dot" style="background:var(--gray-300)"></span>未校對 <span class="val">67</span></span>
                   <span class="lg"><span class="dot" style="background:var(--gray-500)"></span>不需校對 <span class="val">3</span></span>
+                  <span class="lg"><span class="dot" style="background:var(--info-500)"></span>已修復 <span class="val">1</span></span>
                 </div>
               </div>
             </div>
@@ -251,8 +253,8 @@
                       <table>
                         <thead><tr><th class="cb-cell"></th><th>弱點名稱 <i class="fa-solid fa-sort"></i></th><th>內容來源 <i class="fa-solid fa-sort"></i></th><th>發生位置 <i class="fa-solid fa-sort"></i></th><th>嚴重度 <i class="fa-solid fa-sort"></i></th><th>標記 <i class="fa-solid fa-sort"></i></th><th>校對 <i class="fa-solid fa-sort"></i></th><th class="col-actions">操作</th></tr></thead>
                         <tbody>
-                          <tr><td class="cb-cell"><input type="checkbox" class="row-cb"></td><td>Outdated Database Engine Version</td><td><span class="tag tag-gray">知識庫</span></td><td>5432/tcp</td><td><span class="tag tag-critical">緊急</span></td><td><span class="tag tag-info">列入</span></td><td><span class="tag tag-success">已修復</span></td><td class="col-actions"><div class="row-actions"><span class="row-action detail" data-open="#reviewVuln">詳細資訊</span></div></td></tr>
-                          <tr><td class="cb-cell"><input type="checkbox" class="row-cb"></td><td>End-of-Support Operating System</td><td><span class="tag tag-gray">知識庫</span> <span class="tag tag-warning">未審</span></td><td>445/tcp</td><td><span class="tag tag-critical">緊急</span></td><td><span class="tag tag-info">列入</span></td><td><span class="tag tag-gray">未校對</span></td><td class="col-actions"><div class="row-actions"><span class="row-action detail" data-open="#reviewVuln">詳細資訊</span></div></td></tr>
+                          <tr><td class="cb-cell"><input type="checkbox" class="row-cb"></td><td>Outdated Database Engine Version</td><td><span class="tag tag-gray">知識庫</span> <span class="tag tag-warning">未審</span></td><td>5432/tcp</td><td><span class="tag tag-critical">緊急</span></td><td><span class="tag tag-info">列入</span></td><td><span class="tag tag-success">已修復</span></td><td class="col-actions"><div class="row-actions"><span class="row-action detail" data-open="#reviewVuln">詳細資訊</span></div></td></tr>
+                          <tr><td class="cb-cell"><input type="checkbox" class="row-cb"></td><td>End-of-Support Operating System</td><td><span class="tag tag-gray">知識庫</span></td><td>445/tcp</td><td><span class="tag tag-critical">緊急</span></td><td><span class="tag tag-info">列入</span></td><td><span class="tag tag-gray">未校對</span></td><td class="col-actions"><div class="row-actions"><span class="row-action detail" data-open="#reviewVuln">詳細資訊</span></div></td></tr>
                           <tr><td class="cb-cell"><input type="checkbox" class="row-cb"></td><td>Database Listener Misconfiguration</td><td><span class="tag tag-gray">知識庫</span></td><td>1433/tcp</td><td><span class="tag tag-danger">高</span></td><td><span class="tag tag-info">列入</span></td><td><span class="tag tag-success">已校對</span></td><td class="col-actions"><div class="row-actions"><span class="row-action detail" data-open="#reviewVuln">詳細資訊</span></div></td></tr>
                         </tbody>
                       </table>
@@ -405,7 +407,7 @@
                   <td class="cb-cell"><input type="checkbox" class="row-cb"></td>
                   <td><span class="tag tag-critical">緊急</span></td>
                   <td>Outdated Database Engine Version</td>
-                  <td><span class="tag tag-gray">知識庫</span></td>
+                  <td><span class="tag tag-gray">知識庫</span> <span class="tag tag-warning">未審</span></td>
                   <td class="num-col">1</td>
                   <td class="num-col">1</td>
                   <td><span class="tag tag-info">列入</span></td>
@@ -416,7 +418,7 @@
                   <td class="cb-cell"><input type="checkbox" class="row-cb"></td>
                   <td><span class="tag tag-critical">緊急</span></td>
                   <td>End-of-Support Operating System</td>
-                  <td><span class="tag tag-gray">知識庫</span> <span class="tag tag-warning">未審</span></td>
+                  <td><span class="tag tag-gray">知識庫</span></td>
                   <td class="num-col">1</td>
                   <td class="num-col">1</td>
                   <td><span class="tag tag-info">列入</span></td>
